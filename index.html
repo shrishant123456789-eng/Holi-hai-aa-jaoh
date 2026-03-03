@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Holi — Festival of Colors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #ffffff;
+    --c1: #FF2D78;
+    --c2: #FF6B00;
+    --c3: #FFCE00;
+    --c4: #00D4FF;
+    --c5: #A020F0;
+    --c6: #00E676;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    cursor: none;
+  }
+
+  /* ── CURSOR ── */
+  #cursor {
+    position: fixed;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,45,120,0.85) 0%, rgba(255,107,0,0.4) 60%, transparent 100%);
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.08s ease, width 0.2s, height 0.2s, background 0.3s;
+    mix-blend-mode: multiply;
+    filter: blur(1px);
+  }
+  #cursor.burst {
+    width: 48px; height: 48px;
+    background: radial-gradient(circle, rgba(255,206,0,0.9) 0%, rgba(160,32,240,0.5) 60%, transparent 100%);
+  }
+
+  /* ── CANVAS ── */
+  #canvas2d {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #threeCanvas {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* ── ENTRY OVERLAY ── */
+  #entryOverlay {
+    position: fixed; inset: 0;
+    background: #fff;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  #entryText {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: #1a1a1a;
+    letter-spacing: 0.12em;
+    text-align: center;
+    opacity: 0;
+    line-height: 1.4;
+  }
+
+  #splashCanvas {
+    position: fixed; inset: 0;
+    z-index: 99;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* ── MAIN UI ── */
+  #mainUI {
+    position: fixed; inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #mainUI.visible {
+    pointer-events: all;
+  }
+
+  .ui-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 300;
+    color: rgba(30,30,30,0.55);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    margin-bottom: 52px;
+    text-align: center;
+  }
+
+  .buttons-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    align-items: center;
+  }
+
+  .holi-btn {
+    position: relative;
+    width: clamp(260px, 45vw, 420px);
+    height: 72px;
+    border: none;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(24px) saturate(1.8);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    cursor: none;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(.23,1,.32,1), box-shadow 0.3s ease;
+    animation: btnFloat 4s ease-in-out infinite;
+    box-shadow:
+      0 8px 32px rgba(0,0,0,0.08),
+      0 2px 8px rgba(0,0,0,0.04),
+      inset 0 1px 1px rgba(255,255,255,0.9);
+  }
+
+  .holi-btn:nth-child(1) { animation-delay: 0s; }
+  .holi-btn:nth-child(2) { animation-delay: 0.4s; }
+  .holi-btn:nth-child(3) { animation-delay: 0.8s; }
+
+  @keyframes btnFloat {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+
+  .holi-btn::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 30px;
+    padding: 2px;
+    background: var(--grad);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: borderSpin 4s linear infinite;
+  }
+
+  .holi-btn:nth-child(1) { --grad: linear-gradient(135deg,#FF2D78,#FF6B00,#FFCE00,#FF2D78); }
+  .holi-btn:nth-child(2) { --grad: linear-gradient(135deg,#00D4FF,#A020F0,#FF2D78,#00D4FF); }
+  .holi-btn:nth-child(3) { --grad: linear-gradient(135deg,#00E676,#FFCE00,#FF6B00,#00E676); }
+
+  @keyframes borderSpin {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  .holi-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 60%);
+    pointer-events: none;
+  }
+
+  .holi-btn:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow:
+      0 20px 60px rgba(0,0,0,0.12),
+      0 0 40px var(--glow);
+  }
+
+  .holi-btn:nth-child(1) { --glow: rgba(255,45,120,0.3); }
+  .holi-btn:nth-child(2) { --glow: rgba(0,212,255,0.3); }
+  .holi-btn:nth-child(3) { --glow: rgba(0,230,118,0.3); }
+
+  .btn-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(0.85rem, 2vw, 1.05rem);
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #1a1a1a 0%, #444 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Ripple */
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.55);
+    transform: scale(0);
+    animation: rippleAnim 0.7s linear forwards;
+    pointer-events: none;
+  }
+  @keyframes rippleAnim {
+    to { transform: scale(4); opacity: 0; }
+  }
+
+  /* ── AUDIO UI ── */
+  #audioUI {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(20px);
+    border-radius: 40px;
+    padding: 10px 18px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.8);
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+
+  #muteBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    line-height: 1;
+    padding: 0;
+  }
+
+  #volSlider {
+    -webkit-appearance: none;
+    width: 80px; height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg,#FF2D78,#FFCE00);
+    outline: none;
+    cursor: pointer;
+  }
+  #volSlider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 6px rgba(255,45,120,0.5);
+    cursor: pointer;
+  }
+
+  /* ── SCREEN FLASH ── */
+  #flashOverlay {
+    position: fixed; inset: 0;
+    background: #fff;
+    z-index: 300;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ── WATERCOLOR BLOBS ── */
+  #blobCanvas {
+    position: fixed; inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .holi-btn { width: 88vw; height: 64px; }
+    #audioUI { bottom: 16px; right: 16px; }
+    #volSlider { width: 55px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Layers -->
+<canvas id="blobCanvas"></canvas>
+<canvas id="canvas2d"></canvas>
+<canvas id="splashCanvas"></canvas>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+
+<!-- Entry overlay -->
+<div id="entryOverlay">
+  <div id="entryText">Welcome to the<br/>Festival of Colors</div>
+</div>
+
+<!-- Flash overlay -->
+<div id="flashOverlay"></div>
+
+<!-- Main UI -->
+<div id="mainUI">
+  <div class="ui-title">Choose your celebration</div>
+  <div class="buttons-wrap">
+    <button class="holi-btn" data-href="surprise-first.html">
+      <div class="btn-inner">Surprise First</div>
+    </button>
+    <button class="holi-btn" data-href="surprise-second.html">
+      <div class="btn-inner">Surprise Second</div>
+    </button>
+    <button class="holi-btn" data-href="surprise-third.html">
+      <div class="btn-inner">Surprise Third</div>
+    </button>
+  </div>
+</div>
+
+<!-- Audio UI -->
+<div id="audioUI">
+  <button id="muteBtn" title="Toggle mute">🔊</button>
+  <input id="volSlider" type="range" min="0" max="1" step="0.01" value="0.5"/>
+</div>
+
+<!-- CDNs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script>
+/* ═══════════════════════════════════════════════
+   HOLI — Festival of Colors
+   index.html — Main Experience
+═══════════════════════════════════════════════ */
+
+// ── GLOBALS ──────────────────────────────────
+const isMobile = /Mobi|Android/i.test(navigator.userAgent);
+const COLORS = ['#FF2D78','#FF6B00','#FFCE00','#00D4FF','#A020F0','#00E676','#FF85C2','#FF4500','#7EFFD4'];
+let audioCtx = null, masterGain = null, audioUnlocked = false, muted = false;
+let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2;
+let interacted = false;
+
+// ── CURSOR ───────────────────────────────────
+const cursorEl = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursorEl.style.left = e.clientX + 'px';
+  cursorEl.style.top  = e.clientY + 'px';
+});
+
+// ── BLOB WATERCOLOR SYSTEM ───────────────────
+(function initBlobs() {
+  const canvas = document.getElementById('blobCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  const blobs = [];
+  const BLOB_COUNT = isMobile ? 6 : 10;
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  class Blob {
+    constructor() { this.reset(true); }
+    reset(init) {
+      this.x  = Math.random() * W;
+      this.y  = Math.random() * H;
+      this.r  = (isMobile ? 120 : 200) + Math.random() * (isMobile ? 160 : 280);
+      this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      this.alpha = 0.04 + Math.random() * 0.10;
+      this.vx = (Math.random() - 0.5) * 0.35;
+      this.vy = (Math.random() - 0.5) * 0.35;
+      this.phase = Math.random() * Math.PI * 2;
+      this.speed = 0.003 + Math.random() * 0.005;
+      this.scaleX = 0.7 + Math.random() * 0.6;
+      this.scaleY = 0.7 + Math.random() * 0.6;
+      if (init) this.life = Math.random();
+      else this.life = 0;
+      this.maxLife = 1;
+    }
+    update(t) {
+      this.phase += this.speed;
+      this.x += this.vx + Math.sin(this.phase * 1.3) * 0.4;
+      this.y += this.vy + Math.cos(this.phase * 0.9) * 0.4;
+      this.life = Math.min(this.life + 0.002, this.maxLife);
+      if (this.x < -this.r*2 || this.x > W+this.r*2 || this.y < -this.r*2 || this.y > H+this.r*2) {
+        this.x = Math.random() * W;
+        this.y = Math.random() * H;
+      }
+    }
+    draw(ctx) {
+      const a = this.alpha * Math.min(this.life, 1);
+      const pulse = 1 + 0.08 * Math.sin(this.phase * 2);
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.scale(this.scaleX * pulse, this.scaleY * pulse);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, this.r);
+      g.addColorStop(0, hexA(this.color, a * 0.9));
+      g.addColorStop(0.45, hexA(this.color, a * 0.55));
+      g.addColorStop(0.75, hexA(this.color, a * 0.18));
+      g.addColorStop(1, hexA(this.color, 0));
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      // organic shape
+      const pts = 8;
+      for (let i = 0; i <= pts; i++) {
+        const angle = (i / pts) * Math.PI * 2;
+        const jitter = this.r * (0.82 + 0.18 * Math.sin(angle * 3.7 + this.phase));
+        const rx = Math.cos(angle) * jitter;
+        const ry = Math.sin(angle) * jitter;
+        i === 0 ? ctx.moveTo(rx, ry) : ctx.lineTo(rx, ry);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  for (let i = 0; i < BLOB_COUNT; i++) blobs.push(new Blob());
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    blobs.forEach(b => { b.update(); b.draw(ctx); });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// ── PARTICLE SYSTEM ──────────────────────────
+(function initParticles() {
+  const canvas = document.getElementById('canvas2d');
+  const ctx    = canvas.getContext('2d');
+  let W, H;
+  const particles = [];
+  const MAX_PARTICLES = isMobile ? 300 : 700;
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  class Particle {
+    constructor(x, y, burst) {
+      this.x  = x; this.y = y;
+      this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const speed = burst ? 2 + Math.random() * (isMobile?5:9) : 0.3 + Math.random() * 1.2;
+      const angle = Math.random() * Math.PI * 2;
+      this.vx = Math.cos(angle) * speed;
+      this.vy = Math.sin(angle) * speed - (burst ? 1 : 0.5);
+      this.r  = burst ? 2 + Math.random() * (isMobile?4:7) : 1.5 + Math.random() * 3;
+      this.alpha = 0.7 + Math.random() * 0.3;
+      this.decay = burst ? 0.012 + Math.random() * 0.016 : 0.005 + Math.random() * 0.008;
+      this.gravity = burst ? 0.07 : 0.01;
+      this.spin = (Math.random() - 0.5) * 0.2;
+    }
+    update() {
+      this.x  += this.vx;
+      this.y  += this.vy;
+      this.vy += this.gravity;
+      this.vx *= 0.985;
+      this.alpha -= this.decay;
+      this.r  *= 0.995;
+    }
+    draw(ctx) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, this.alpha);
+      ctx.globalCompositeOperation = 'multiply';
+      const g = ctx.createRadialGradient(this.x,this.y,0,this.x,this.y,this.r*2);
+      g.addColorStop(0, this.color);
+      g.addColorStop(1, hexA(this.color, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r * 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    get dead() { return this.alpha <= 0; }
+  }
+
+  // Ambient spawner
+  let ambientTimer = 0;
+  function spawnAmbient() {
+    if (particles.length < MAX_PARTICLES * 0.3) {
+      const x = Math.random() * W;
+      const y = H * 0.3 + Math.random() * H * 0.7;
+      for (let i = 0; i < 3; i++) particles.push(new Particle(x, y, false));
+    }
+  }
+
+  function burst(x, y, count) {
+    count = Math.min(count, MAX_PARTICLES - particles.length);
+    for (let i = 0; i < count; i++) particles.push(new Particle(x, y, true));
+    playSound('splash');
+    screenShake();
+    cursorEl.classList.add('burst');
+    setTimeout(() => cursorEl.classList.remove('burst'), 400);
+  }
+
+  window.triggerBurst = burst;
+
+  function loop(t) {
+    ctx.clearRect(0, 0, W, H);
+    ambientTimer++;
+    if (ambientTimer % 40 === 0) spawnAmbient();
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      particles[i].update();
+      particles[i].draw(ctx);
+      if (particles[i].dead) particles.splice(i, 1);
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  // Click/touch
+  function onInteract(x, y) {
+    if (!interacted) { interacted = true; unlockAudio(); }
+    burst(x, y, isMobile ? 60 : 120);
+  }
+
+  document.addEventListener('click',      e => onInteract(e.clientX, e.clientY));
+  document.addEventListener('touchstart', e => {
+    const t = e.touches[0];
+    onInteract(t.clientX, t.clientY);
+  }, {passive:true});
+})();
+
+// ── SCREEN SHAKE ─────────────────────────────
+function screenShake() {
+  const el = document.body;
+  let t = 0;
+  const interval = setInterval(() => {
+    const s = 4 * (1 - t/8);
+    el.style.transform = `translate(${(Math.random()-0.5)*s}px,${(Math.random()-0.5)*s}px)`;
+    if (++t > 8) { el.style.transform = ''; clearInterval(interval); }
+  }, 30);
+}
+
+// ── AUDIO SYSTEM ─────────────────────────────
+function unlockAudio() {
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  audioCtx  = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0.5;
+  masterGain.connect(audioCtx.destination);
+  startAmbience();
+  document.getElementById('audioUI').style.opacity = '1';
+}
+
+function playSound(type) {
+  if (!audioCtx || muted) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain); gain.connect(masterGain);
+
+  const now = audioCtx.currentTime;
+
+  if (type === 'splash') {
+    // Noise burst
+    const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.25, audioCtx.sampleRate);
+    const d   = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i/d.length);
+    const src = audioCtx.createBufferSource();
+    const filt = audioCtx.createBiquadFilter();
+    filt.type = 'bandpass'; filt.frequency.value = 800;
+    src.buffer = buf;
+    src.connect(filt); filt.connect(gain); gain.connect(masterGain);
+    gain.gain.setValueAtTime(0.25, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    src.start(now);
+    osc.disconnect(); return;
+  }
+
+  if (type === 'puff') {
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(300, now);
+    osc.frequency.exponentialRampToValueAtTime(80, now + 0.15);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+    osc.start(now); osc.stop(now + 0.15); return;
+  }
+
+  osc.type = 'sine';
+  osc.frequency.value = 440;
+  gain.gain.setValueAtTime(0.05, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+  osc.start(now); osc.stop(now + 0.3);
+}
+
+function startAmbience() {
+  if (!audioCtx || muted) return;
+  // Wind-like noise
+  const len = audioCtx.sampleRate * 4;
+  const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+  const d   = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const src  = audioCtx.createBufferSource();
+  const filt = audioCtx.createBiquadFilter();
+  const ag   = audioCtx.createGain();
+  filt.type = 'lowpass'; filt.frequency.value = 200;
+  src.buffer = buf; src.loop = true;
+  src.connect(filt); filt.connect(ag); ag.connect(masterGain);
+  ag.gain.value = 0.06;
+  src.start();
+
+  // Soft musical drone
+  [130.8, 196, 261.6].forEach((freq, i) => {
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    o.connect(g); g.connect(masterGain);
+    g.gain.value = 0.015;
+    o.start();
+    // Slow vibrato
+    const lfo = audioCtx.createOscillator();
+    const lg  = audioCtx.createGain();
+    lfo.frequency.value = 0.4 + i * 0.15;
+    lg.gain.value = 3;
+    lfo.connect(lg); lg.connect(o.frequency);
+    lfo.start();
+  });
+}
+
+// Volume / mute
+document.getElementById('volSlider').addEventListener('input', e => {
+  if (masterGain) masterGain.gain.value = parseFloat(e.target.value);
+});
+document.getElementById('muteBtn').addEventListener('click', () => {
+  muted = !muted;
+  if (masterGain) masterGain.gain.value = muted ? 0 : parseFloat(document.getElementById('volSlider').value);
+  document.getElementById('muteBtn').textContent = muted ? '🔇' : '🔊';
+});
+
+// ── CINEMATIC ENTRY ───────────────────────────
+(function cinemaEntry() {
+  const overlay = document.getElementById('entryOverlay');
+  const text    = document.getElementById('entryText');
+  const splash  = document.getElementById('splashCanvas');
+  const mainUI  = document.getElementById('mainUI');
+  const flash   = document.getElementById('flashOverlay');
+
+  splash.width  = window.innerWidth;
+  splash.height = window.innerHeight;
+  const sCtx = splash.getContext('2d');
+
+  // Step 1: Fade in text
+  gsap.to(text, { opacity: 1, duration: 1.4, delay: 0.5, ease: 'power2.out' });
+
+  // Step 2: Splash explosion
+  setTimeout(() => {
+    doSplashReveal();
+  }, 2400);
+
+  function doSplashReveal() {
+    // Draw colorful radial splash
+    splash.style.opacity = '1';
+    const W = splash.width, H = splash.height;
+    const cx = W/2, cy = H/2;
+
+    let progress = 0;
+    const splashColors = ['#FF2D78','#FF6B00','#FFCE00','#00D4FF','#A020F0','#00E676'];
+
+    function drawSplash(p) {
+      sCtx.clearRect(0,0,W,H);
+      splashColors.forEach((col, i) => {
+        const angle = (i / splashColors.length) * Math.PI * 2;
+        const r = p * Math.max(W,H) * 0.85;
+        const gx = cx + Math.cos(angle) * r * 0.3;
+        const gy = cy + Math.sin(angle) * r * 0.3;
+        const g = sCtx.createRadialGradient(cx, cy, 0, gx, gy, r);
+        g.addColorStop(0,   hexA(col, 0.85 * (1-p*0.3)));
+        g.addColorStop(0.5, hexA(col, 0.45 * (1-p*0.5)));
+        g.addColorStop(1,   hexA(col, 0));
+        sCtx.globalCompositeOperation = 'source-over';
+        sCtx.fillStyle = g;
+        sCtx.beginPath();
+        sCtx.arc(cx, cy, r, 0, Math.PI*2);
+        sCtx.fill();
+      });
+    }
+
+    gsap.to({p:0}, {
+      p: 1,
+      duration: 1.2,
+      ease: 'power3.out',
+      onUpdate: function() { drawSplash(this.targets()[0].p); },
+      onComplete: () => {
+        // Fade out entry overlay and splash
+        gsap.to(overlay, { opacity: 0, duration: 0.6, ease: 'power2.inOut',
+          onComplete: () => { overlay.style.display = 'none'; }
+        });
+        gsap.to(splash, { opacity: 0, duration: 0.9, delay: 0.2, ease: 'power2.inOut' });
+        // Reveal main UI
+        mainUI.classList.add('visible');
+        gsap.to(mainUI, { opacity: 1, duration: 1, delay: 0.5, ease: 'power2.out' });
+        // Trigger a burst
+        setTimeout(() => {
+          if (window.triggerBurst) window.triggerBurst(window.innerWidth/2, window.innerHeight/2, 80);
+        }, 600);
+      }
+    });
+  }
+})();
+
+// ── BUTTON INTERACTIONS ──────────────────────
+document.querySelectorAll('.holi-btn').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    // Ripple
+    const rect = this.getBoundingClientRect();
+    const rpl = document.createElement('span');
+    rpl.className = 'ripple';
+    rpl.style.left = (e.clientX - rect.left - 25) + 'px';
+    rpl.style.top  = (e.clientY - rect.top  - 25) + 'px';
+    rpl.style.width = rpl.style.height = '50px';
+    this.appendChild(rpl);
+    setTimeout(() => rpl.remove(), 700);
+
+    const href = this.dataset.href;
+    playSound('puff');
+
+    // Flash + navigate
+    const flash = document.getElementById('flashOverlay');
+    gsap.to(flash, { opacity: 1, duration: 0.35, ease: 'power2.in',
+      onComplete: () => { window.location.href = href; }
+    });
+  });
+
+  // Hover sound
+  btn.addEventListener('mouseenter', () => playSound('puff'));
+});
+
+// ── PARALLAX MOUSE ───────────────────────────
+document.addEventListener('mousemove', e => {
+  const dx = (e.clientX / window.innerWidth  - 0.5) * 12;
+  const dy = (e.clientY / window.innerHeight - 0.5) * 12;
+  document.getElementById('blobCanvas').style.transform = `translate(${dx}px,${dy}px)`;
+});
+
+// ── UTILITY ──────────────────────────────────
+function hexA(hex, alpha) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
+}
+
+// ── AMBIENT RANDOM BURSTS ─────────────────────
+setInterval(() => {
+  if (!interacted) return;
+  const x = Math.random() * window.innerWidth;
+  const y = Math.random() * window.innerHeight;
+  if (window.triggerBurst) window.triggerBurst(x, y, isMobile ? 20 : 40);
+}, 4500);
+
+</script>
+</body>
+</html>

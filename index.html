@@ -1,317 +1,375 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tiwari Bakes &amp; Corp | Tiwari Bakery – Cakes, Pastries, Beverages &amp; Dairy</title>
-  <meta name="description" content="Tiwari Bakes &amp; Corp brings together Tiwari Bakery – cakes, pastries, snacks and gift hampers – and Tiwari Corp – beverages and dairy. Enquire on WhatsApp: 9005806464.">
-  <meta name="theme-color" content="#43291F">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Tiwari Bakes &amp; Corp | Tiwari Bakery">
-  <meta property="og:description" content="Crafted with passion. Served with excellence. Cakes, pastries, beverages and dairy.">
-  <meta property="og:image" content="assets/images/hero-bakery.jpg">
-  <link rel="icon" href="assets/images/favicon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiwari Bakes &amp; Corp | Tiwari Bakery – Cakes, Pastries, Beverages &amp; Dairy</title>
+<meta name="description" content="Tiwari Bakes &amp; Corp: Tiwari Bakery cakes, pastries, snacks and gift hampers, plus Tiwari Corp beverages and dairy. Enquire on WhatsApp 9005806464.">
+<meta name="theme-color" content="#43291F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tiwari Bakes &amp; Corp | Tiwari Bakery">
+<meta property="og:description" content="Crafted with passion. Served with excellence.">
+<meta property="og:image" content="assets/images/hero-bakery.jpg">
+<link rel="icon" href="assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--ivory:#FFF9F0;--cream:#F3E9DA;--cocoa:#43291F;--choc:#684333;--gold:#C69A52;--dark:#211712;--text:#30231E;--muted:#82766D;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--hh:68px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh)}
+body{font:400 1rem/1.65 var(--sans);color:var(--text);background:var(--ivory);overflow-x:hidden;padding-bottom:56px}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--dark);padding:.6rem 1rem;z-index:200}.skip:focus{left:0}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1}
+h2{font-size:clamp(2rem,5vw,3.2rem);color:var(--cocoa)}
+.sec{padding:clamp(3.5rem,9vw,6.5rem) 0}.sec.cr{background:var(--cream)}.sec.dk{background:var(--dark);color:var(--cream)}.dk h2{color:var(--ivory)}
+.head{max-width:720px;margin-bottom:2.2rem}.head p{color:var(--muted);margin-top:.8rem}.dk .head p{color:#bfb2a4}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1.5rem;border:1px solid var(--gold);background:var(--gold);color:var(--dark);font-weight:600;font-size:.92rem;letter-spacing:.02em;cursor:pointer;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px);background:var(--cocoa);border-color:var(--cocoa);color:var(--ivory)}
+.btn.o{background:transparent;color:var(--ivory);border-color:rgba(255,249,240,.55)}.btn.o:hover{background:var(--ivory);color:var(--cocoa);border-color:var(--ivory)}
+.btn.d{background:var(--cocoa);border-color:var(--cocoa);color:var(--ivory)}.btn.d:hover{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+.btn.sm{min-height:40px;padding:.5rem 1rem;font-size:.85rem}.btn.l{background:transparent;color:var(--cocoa);border-color:var(--cocoa)}.btn.l:hover{background:var(--cocoa);color:var(--ivory)}
+.dk .btn.l{color:var(--cream);border-color:rgba(243,233,218,.5)}.dk .btn.l:hover{background:var(--cream);color:var(--dark)}
+.btn.w{width:100%}
+/* header */
+header.top{position:fixed;inset:0 0 auto;height:var(--hh);z-index:100;transition:background .3s,box-shadow .3s}
+header.top.s{background:rgba(33,23,18,.96);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.hin{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;color:var(--ivory)}
+.logo{width:38px;height:38px;border:1px solid var(--gold);display:grid;place-items:center;font:600 1.4rem var(--serif);color:var(--gold);overflow:hidden}.logo img{width:100%;height:100%;object-fit:cover}
+.bn{font:600 1.05rem var(--serif);letter-spacing:.12em}
+nav.main ul{display:flex;gap:1.4rem;align-items:center}
+nav.main a.nl{color:var(--cream);font-size:.84rem;padding:.4rem 0;border-bottom:1px solid transparent;transition:.25s}
+nav.main a.nl:hover,nav.main a.nl.on{color:var(--gold);border-color:var(--gold)}
+.burger{display:none;width:46px;height:46px;background:none;border:0;cursor:pointer;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--ivory);transition:.3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded=true] span:nth-child(1){top:22px;transform:rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){top:22px;transform:rotate(-45deg)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;background:var(--dark);color:var(--ivory);overflow:hidden;padding:calc(var(--hh) + 2rem) 0 5rem}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;animation:zoom 14s ease-out both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(33,23,18,.92),rgba(33,23,18,.35))}
+.deco{position:absolute;right:-2%;bottom:-6%;font:700 clamp(10rem,32vw,28rem)/1 var(--serif);color:rgba(198,154,82,.09);z-index:1;animation:float 9s ease-in-out infinite;pointer-events:none}
+.hc{position:relative;z-index:2;max-width:760px}
+.hc>*{animation:up .9s both}.hc>:nth-child(2){animation-delay:.12s}.hc>:nth-child(3){animation-delay:.24s}.hc>:nth-child(4){animation-delay:.36s}
+.kick{color:var(--gold);letter-spacing:.3em;font-size:.8rem;margin-bottom:1rem}
+.hero h1{font-size:clamp(2.6rem,8vw,5.4rem);margin-bottom:1.2rem}
+.hero p.lead{font-size:clamp(1rem,2.2vw,1.2rem);color:#e6d9c8;max-width:560px;margin-bottom:2rem}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem}
+.scroll{position:absolute;bottom:1.4rem;left:50%;z-index:2;width:26px;height:42px;border:1px solid var(--gold);border-radius:14px;transform:translateX(-50%)}
+.scroll::after{content:"";position:absolute;top:8px;left:11px;width:2px;height:8px;background:var(--gold);animation:dot 1.8s infinite}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{transform:scale(1.1)}to{transform:scale(1)}}
+@keyframes float{50%{transform:translateY(-18px)}}
+@keyframes dot{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+/* about */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.div{display:grid;grid-template-columns:1fr;border:1px solid rgba(67,41,31,.18);background:#fff;transition:transform .35s,box-shadow .35s}
+.div:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(67,41,31,.14)}
+.div .m{aspect-ratio:16/10;overflow:hidden}.div .m img{width:100%;height:100%;object-fit:cover}
+.div .b{padding:1.6rem}.div h3{font-size:2rem;color:var(--cocoa);margin-bottom:.5rem}.div p{color:var(--muted);margin-bottom:1.2rem}
+.div.c{background:var(--dark);border-color:var(--gold)}.div.c h3{color:var(--gold)}.div.c p{color:#bfb2a4}
+/* filters / cards */
+.flt{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.fb{min-height:42px;padding:.45rem 1.1rem;border:1px solid currentColor;background:transparent;cursor:pointer;font-size:.88rem;transition:.25s;color:var(--choc)}
+.dk .fb{color:var(--cream)}.fb:hover{border-color:var(--gold)}
+.fb[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.4rem}
+.card{background:#fff;border:1px solid rgba(67,41,31,.14);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,opacity .3s;animation:pop .4s both;color:var(--text)}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(33,23,18,.16)}
+.dk .card{border-color:rgba(198,154,82,.3)}
+.card .m{aspect-ratio:4/3;overflow:hidden;background:var(--cream)}.card .m img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .m img{transform:scale(1.06)}
+.card .b{padding:1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.chip{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.card h3{font-size:1.5rem;color:var(--cocoa)}.card p{color:var(--muted);font-size:.92rem;flex:1}.card .pr{font-size:.82rem;color:var(--choc);font-weight:600}
+.card .a{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}.card .a .btn{flex:1;min-width:120px}
+.ph{width:100%;height:100%;min-height:120px;display:grid;place-items:center;text-align:center;padding:1rem;background:repeating-linear-gradient(45deg,var(--cream),var(--cream) 12px,#efe2cf 12px,#efe2cf 24px);color:var(--choc);font:600 1.1rem var(--serif);border:1px dashed var(--gold)}
+/* gallery */
+.gg{columns:3 240px;column-gap:1rem}
+.gi{break-inside:avoid;margin-bottom:1rem;display:block;width:100%;border:0;padding:0;background:var(--cream);cursor:zoom-in;position:relative;overflow:hidden}
+.gi:nth-child(3n+1){aspect-ratio:4/5}.gi:nth-child(3n+2){aspect-ratio:1}.gi:nth-child(3n){aspect-ratio:4/3}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.gi:hover img{transform:scale(1.06)}
+.gi span{position:absolute;left:0;right:0;bottom:0;padding:.5rem .8rem;background:rgba(33,23,18,.75);color:var(--ivory);font-size:.8rem;text-align:left}
+/* leaders */
+.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.6rem}
+.ld{background:var(--ivory);border:1px solid rgba(67,41,31,.18);text-align:center;padding:1.2rem 1.2rem 1.8rem;transition:.35s}
+.ld:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 18px 40px rgba(67,41,31,.14)}
+.ld .m{aspect-ratio:3/4;overflow:hidden;margin-bottom:1.2rem}.ld .m img{width:100%;height:100%;object-fit:cover}
+.ld h3{font-size:1.7rem;color:var(--cocoa)}.ld p{color:var(--gold);font-weight:600;font-size:.88rem;letter-spacing:.06em;margin-top:.4rem}
+/* brands */
+.bg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.bd{height:90px;display:grid;place-items:center;border:1px solid rgba(67,41,31,.18);background:#fff;font:600 1.3rem var(--serif);color:var(--cocoa);transition:.3s;padding:.5rem}.bd:hover{border-color:var(--gold);color:var(--gold)}.bd img{max-height:60px;object-fit:contain}
+.note{font-size:.8rem;color:var(--muted);margin-top:1rem}.dk .note{color:#a89b8d}
+/* forms */
+.fc{max-width:820px;margin-inline:auto;background:var(--ivory);color:var(--text);padding:clamp(1.3rem,4vw,2.4rem);border-top:3px solid var(--gold)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem}.fw{grid-column:1/-1}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:.3rem;color:var(--cocoa)}
+input,select,textarea{width:100%;min-height:46px;padding:.65rem .8rem;border:1px solid rgba(67,41,31,.35);background:#fff;border-radius:0}
+textarea{resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:2px solid rgba(198,154,82,.4)}
+.bad{border-color:#a33!important}.err{color:#a33;font-size:.78rem;min-height:1em;display:block;margin-top:.2rem}
+#st{margin-top:1rem;font-size:.92rem;font-weight:500;min-height:1.4em}#st.ok{color:#2f6b3a}#st.no{color:#a33}
+.fc .note{margin-top:.8rem}
+/* contact */
+.cg{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.ph-no{font:600 clamp(2.4rem,7vw,4rem) var(--serif);color:var(--gold);display:block;margin:.8rem 0 1.4rem}
+.cb{border:1px solid var(--gold);padding:1.8rem;background:rgba(255,249,240,.04)}.cb h3{font-size:1.6rem;color:var(--gold);margin-bottom:.6rem}.cb p{color:#bfb2a4}
+/* footer */
+footer{background:var(--dark);color:#bfb2a4;padding:3.5rem 0 1.2rem;border-top:3px solid var(--gold)}
+.fgd{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+footer h4{font:600 1.2rem var(--serif);color:var(--ivory);margin-bottom:.8rem}footer li{margin-bottom:.4rem;font-size:.9rem}footer a:hover{color:var(--gold)}footer .brand{margin-bottom:.8rem}
+.fb2{border-top:1px solid rgba(198,154,82,.25);padding-top:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;font-size:.82rem}.fb2 i{font:italic 1rem var(--serif);color:var(--gold)}
+/* floating */
+.wa{position:fixed;right:1rem;bottom:72px;z-index:90;width:54px;height:54px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .25s}.wa:hover{transform:scale(1.08)}.wa svg{width:30px;height:30px;fill:#fff}
+.up{position:fixed;left:1rem;bottom:72px;z-index:90;width:46px;height:46px;border:1px solid var(--gold);background:var(--dark);color:var(--gold);cursor:pointer;font-size:1.2rem}.up[hidden]{display:none}
+.mc{position:fixed;inset:auto 0 0;z-index:95;display:none;grid-template-columns:repeat(3,1fr);background:var(--dark);border-top:1px solid var(--gold)}.mc a{padding:.9rem;text-align:center;color:var(--ivory);font-weight:600;font-size:.9rem;min-height:52px}.mc a:nth-child(2){background:var(--gold);color:var(--dark)}
+/* modal & lightbox */
+.ov{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:1rem;background:rgba(20,13,9,.88);animation:pop .25s both}.ov[hidden]{display:none}
+.mp{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(900px,100%);max-height:92vh;overflow:auto;background:var(--ivory)}
+.mp .m{min-height:260px;background:var(--cream)}.mp .m img{width:100%;height:100%;object-fit:cover}
+.mp .b{padding:2rem;display:flex;flex-direction:column;gap:.8rem;justify-content:center}.mp h3{font-size:2.2rem;color:var(--cocoa)}
+.x{position:absolute;top:.5rem;right:.5rem;z-index:3;width:44px;height:44px;border:0;background:var(--dark);color:var(--ivory);font-size:1.6rem;cursor:pointer}
+.lb figure{max-width:min(1000px,88vw);text-align:center}.lb img{max-height:80vh;margin:auto;object-fit:contain}.lb figcaption{color:var(--cream);margin-top:.6rem;font-size:.9rem}
+.lb .nv{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:60px;border:1px solid var(--gold);background:rgba(33,23,18,.7);color:var(--gold);font-size:2rem;cursor:pointer}.lb .pv{left:.6rem}.lb .nx{right:.6rem}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(max-width:960px){
+.burger{display:block}
+nav.main{position:fixed;top:var(--hh);left:0;right:0;background:var(--dark);max-height:0;overflow:hidden;visibility:hidden;transition:max-height .4s,visibility .4s;border-bottom:1px solid var(--gold)}
+nav.main.open{max-height:calc(100vh - var(--hh));visibility:visible;overflow:auto}
+nav.main ul{flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.25rem 1.4rem}
+nav.main a.nl{display:block;padding:.95rem 0;border-bottom:1px solid rgba(198,154,82,.2);font-size:1rem}
+.split,.cg,.mp{grid-template-columns:1fr}.fgd{grid-template-columns:1fr 1fr}.mc{display:grid}.hide-m{display:none}}
+@media(max-width:560px){.fg{grid-template-columns:1fr}.fgd{grid-template-columns:1fr}.bn{font-size:.9rem;letter-spacing:.08em}.acts .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top"><div class="wrap hin">
+<a class="brand" href="#home" aria-label="Tiwari Bakes &amp; Corp home"><span class="logo"><img src="assets/images/logo.png" alt="" data-ph="T"></span><span class="bn">TIWARI BAKES &amp; CORP</span></a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+<nav class="main" id="nav" aria-label="Primary"><ul id="navList"></ul></nav>
+</div></header>
 
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a href="#home" class="brand" aria-label="Tiwari Bakes &amp; Corp – Home">
-        <span class="brand-logo" aria-hidden="true">T</span>
-        <span class="brand-text">TIWARI BAKES &amp; CORP</span>
-      </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#bakery">Bakery</a></li>
-          <li><a href="#corp">Tiwari Corp</a></li>
-          <li><a href="#products">Our Products</a></li>
-          <li><a href="#leadership">Leadership</a></li>
-          <li><a href="#partners">Brands &amp; Partners</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <a href="#booking" class="btn btn-gold nav-cta">Order Enquiry</a>
-      </nav>
-    </div>
-  </header>
+<main id="main">
+<section class="hero" id="home" aria-labelledby="h1">
+<img src="assets/images/hero-bakery.jpg" alt="Freshly baked goods at Tiwari Bakery" data-hero>
+<span class="deco" aria-hidden="true">T</span>
+<div class="wrap hc">
+<p class="kick">TIWARI BAKES &amp; CORP</p>
+<h1 id="h1">Crafted With Passion. Served With Excellence.</h1>
+<p class="lead">Discover the world of Tiwari Bakery and Tiwari Corp — where delightful bakery creations meet refreshing beverages.</p>
+<div class="acts"><a class="btn" href="#bakery">Explore Bakery</a><a class="btn o" href="#corp">Explore Tiwari Corp</a><a class="btn o" href="#contact">Contact Now</a></div>
+</div>
+<a class="scroll" href="#about" aria-label="Scroll down"></a>
+</section>
 
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="home" aria-labelledby="heroTitle">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <img class="hero-img" src="assets/images/hero-bakery.jpg" alt="Freshly baked cakes and pastries at Tiwari Bakery" data-fallback="hero">
-      <div class="hero-overlay" aria-hidden="true"></div>
-      <span class="hero-deco" aria-hidden="true">Tiwari</span>
-      <div class="container hero-content">
-        <p class="hero-brand">TIWARI BAKES &amp; CORP</p>
-        <h1 id="heroTitle">Crafted With Passion.<br>Served With Excellence.</h1>
-        <p class="hero-text">Discover the world of Tiwari Bakery and Tiwari Corp – bringing delightful bakery creations and refreshing beverages together.</p>
-        <div class="hero-actions">
-          <a href="#bakery" class="btn btn-gold">Explore Bakery</a>
-          <a href="#corp" class="btn btn-outline-light">Explore Tiwari Corp</a>
-          <a href="#contact" class="btn btn-outline-light">Contact Now</a>
-        </div>
-      </div>
-      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section"><span></span></a>
-    </section>
+<section class="sec" id="about" aria-labelledby="t-about"><div class="wrap">
+<div class="head rv"><h2 id="t-about">More Than a Bakery. A Complete Experience.</h2><p>TIWARI BAKES &amp; CORP brings quality, taste, freshness and customer satisfaction together across two divisions.</p></div>
+<div class="split">
+<article class="div rv"><div class="m"><img src="assets/images/about/tiwari-bakery.jpg" alt="Tiwari Bakery cakes and pastries" loading="lazy" data-ph="Tiwari Bakery"></div><div class="b"><h3>Tiwari Bakery</h3><p>Cakes, pastries, snacks, gift hampers, and bakery specials.</p><a class="btn d" href="#bakery">Explore Bakery</a></div></article>
+<article class="div c rv"><div class="m"><img src="assets/images/about/tiwari-corp.jpg" alt="Tiwari Corp beverages and dairy" loading="lazy" data-ph="Tiwari Corp"></div><div class="b"><h3>Tiwari Corp</h3><p>Soft drinks, cold drinks, milk, dairy products, and beverages.</p><a class="btn" href="#corp">Explore Tiwari Corp</a></div></article>
+</div></div></section>
 
-    <!-- ABOUT -->
-    <section class="section" id="about" aria-labelledby="aboutTitle">
-      <div class="container">
-        <header class="section-head reveal">
-          <h2 id="aboutTitle">More Than a Bakery. A Complete Experience.</h2>
-          <p>TIWARI BAKES &amp; CORP operates across two business divisions, combining quality, taste, freshness and customer satisfaction under one name.</p>
-        </header>
-        <div class="division-grid">
-          <article class="division-card division-bakery reveal">
-            <div class="media"><img src="assets/images/divisions/tiwari-bakery.jpg" alt="Tiwari Bakery cakes display" loading="lazy" data-fallback="Bakery"></div>
-            <div class="body">
-              <h3>Tiwari Bakery</h3>
-              <p>Cakes, pastries, velvet specials, snacks and gift hampers, baked fresh for every celebration.</p>
-              <a href="#bakery" class="btn btn-dark">Explore Bakery</a>
-            </div>
-          </article>
-          <article class="division-card division-corp reveal">
-            <div class="media"><img src="assets/images/divisions/tiwari-corp.jpg" alt="Tiwari Corp beverages and dairy" loading="lazy" data-fallback="Corp"></div>
-            <div class="body">
-              <h3>Tiwari Corp</h3>
-              <p>Soft drinks, cold drinks, milk, milk products and dairy essentials for everyday needs.</p>
-              <a href="#corp" class="btn btn-gold">Explore Corp</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="sec cr" id="bakery" aria-labelledby="t-bk"><div class="wrap">
+<div class="head rv"><h2 id="t-bk">The Art of Baking</h2><p>Explore delightful cakes, pastries, bakery specials, snacks, and thoughtfully arranged gift hampers.</p></div>
+<div class="flt" id="bkF" role="group" aria-label="Filter bakery products"></div>
+<div class="grid" id="bkG" aria-live="polite"></div>
+</div></section>
 
-    <!-- BAKERY -->
-    <section class="section section-beige" id="bakery" aria-labelledby="bakeryTitle">
-      <div class="container">
-        <header class="section-head reveal">
-          <h2 id="bakeryTitle">The Art of Baking</h2>
-          <p>Explore delightful cakes, pastries, bakery specials, snacks, and thoughtfully arranged gift hampers.</p>
-        </header>
-        <div class="filter-bar reveal" role="group" aria-label="Filter bakery products" id="bakeryFilters">
-          <button class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter-btn" data-filter="cakes" aria-pressed="false">Cakes</button>
-          <button class="filter-btn" data-filter="pastries" aria-pressed="false">Pastries</button>
-          <button class="filter-btn" data-filter="velvet" aria-pressed="false">Velvet &amp; Specials</button>
-          <button class="filter-btn" data-filter="snacks" aria-pressed="false">Snacks</button>
-          <button class="filter-btn" data-filter="hampers" aria-pressed="false">Gift Hampers</button>
-        </div>
-        <div class="product-grid" id="bakeryGrid" aria-live="polite"></div>
-      </div>
-    </section>
+<section class="sec dk" id="corp" aria-labelledby="t-cp"><div class="wrap">
+<div class="head rv"><h2 id="t-cp">Refreshing Choices. Everyday Essentials.</h2><p>Explore the beverage and dairy product division of Tiwari Corp.</p></div>
+<div class="flt" id="cpF" role="group" aria-label="Filter Tiwari Corp products"></div>
+<div class="grid" id="cpG" aria-live="polite"></div>
+<p class="note">Product availability and brands are confirmed on enquiry. Tiwari Corp does not claim official distributor status for any brand shown on this site.</p>
+</div></section>
 
-    <!-- CORP -->
-    <section class="section section-dark" id="corp" aria-labelledby="corpTitle">
-      <div class="container">
-        <header class="section-head reveal">
-          <h2 id="corpTitle">Refreshing Choices. Everyday Essentials.</h2>
-          <p>Explore the beverage and dairy product division of Tiwari Corp.</p>
-        </header>
-        <div class="filter-bar reveal" role="group" aria-label="Filter Tiwari Corp products" id="corpFilters">
-          <button class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter-btn" data-filter="soft-drinks" aria-pressed="false">Soft Drinks</button>
-          <button class="filter-btn" data-filter="cold-drinks" aria-pressed="false">Cold Drinks</button>
-          <button class="filter-btn" data-filter="milk" aria-pressed="false">Milk</button>
-          <button class="filter-btn" data-filter="milk-products" aria-pressed="false">Milk Products</button>
-          <button class="filter-btn" data-filter="dairy" aria-pressed="false">Dairy Products</button>
-          <button class="filter-btn" data-filter="beverages" aria-pressed="false">Other Beverages</button>
-        </div>
-        <div class="product-grid" id="corpGrid" aria-live="polite"></div>
-      </div>
-    </section>
+<section class="sec" id="gallery" aria-labelledby="t-gl"><div class="wrap">
+<div class="head rv"><h2 id="t-gl">Gallery</h2><p>Bakery creations, beverages and moments from our business.</p></div>
+<div class="flt" id="glF" role="group" aria-label="Filter gallery"></div>
+<div class="gg" id="glG"></div>
+</div></section>
 
-    <!-- PRODUCTS OVERVIEW / GALLERY -->
-    <section class="section" id="products" aria-labelledby="galleryTitle">
-      <div class="container">
-        <header class="section-head reveal">
-          <h2 id="galleryTitle">Our Products in Pictures</h2>
-          <p>A look at our bakery creations and business highlights.</p>
-        </header>
-        <div class="filter-bar reveal" role="group" aria-label="Filter gallery" id="galleryFilters">
-          <button class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter-btn" data-filter="cakes" aria-pressed="false">Cakes</button>
-          <button class="filter-btn" data-filter="pastries" aria-pressed="false">Pastries</button>
-          <button class="filter-btn" data-filter="snacks" aria-pressed="false">Snacks</button>
-          <button class="filter-btn" data-filter="hampers" aria-pressed="false">Hampers</button>
-          <button class="filter-btn" data-filter="shop" aria-pressed="false">Our Shop</button>
-        </div>
-        <div class="gallery-grid" id="galleryGrid"></div>
-      </div>
-    </section>
+<section class="sec cr" id="leadership" aria-labelledby="t-ld"><div class="wrap">
+<div class="head rv"><h2 id="t-ld">☆☆☆ LEADERSHIP ☆☆☆</h2></div>
+<div class="lg">
+<article class="ld rv"><div class="m"><img src="assets/images/leadership/owner-abhay-tiwari.png" alt="Abhay Tiwari, Owner and Founder" loading="lazy" data-ph="Upload Abhay Tiwari's Shop/Profile Photo"></div><h3>Abhay Tiwari</h3><p>Owner &amp; Founder</p></article>
+<article class="ld rv"><div class="m"><img src="assets/images/leadership/ceo-shashank-mishra.png" alt="Shashank Mishra, Chief Executive Officer" loading="lazy" data-ph="Upload Chandan Bhai's Edited Photo"></div><h3>Shashank Mishra (Chandan)</h3><p>Chief Executive Officer (CEO)</p></article>
+<article class="ld rv"><div class="m"><img src="assets/images/leadership/advisor-sudhanshu-shukla.png" alt="Sudhanshu Shukla, Digital Marketing Advisor" loading="lazy" data-ph="Upload Sudhanshu Shukla's Photo"></div><h3>Sudhanshu Shukla (Saksham)</h3><p>Digital Marketing Advisor</p></article>
+</div></div></section>
 
-    <!-- LEADERSHIP -->
-    <section class="section section-beige" id="leadership" aria-labelledby="leadTitle">
-      <div class="container">
-        <header class="section-head reveal">
-          <h2 id="leadTitle">☆☆☆ LEADERSHIP ☆☆☆</h2>
-        </header>
-        <div class="leader-grid">
-          <article class="leader-card reveal">
-            <div class="leader-photo"><img src="assets/images/leadership/owner-abhay-tiwari.png" alt="Portrait of Abhay Tiwari, Owner and Founder" loading="lazy" data-fallback="Upload Abhay Tiwari's Shop/Profile Photo"></div>
-            <h3>Abhay Tiwari</h3>
-            <p class="designation">Owner &amp; Founder</p>
-          </article>
-          <article class="leader-card reveal">
-            <div class="leader-photo"><img src="assets/images/leadership/ceo-shashank-mishra.png" alt="Portrait of Shashank Mishra, Chief Executive Officer" loading="lazy" data-fallback="Upload Chandan Bhai's Edited Photo"></div>
-            <h3>Shashank Mishra (Chandan)</h3>
-            <p class="designation">Chief Executive Officer (CEO)</p>
-          </article>
-          <article class="leader-card reveal">
-            <div class="leader-photo"><img src="assets/images/leadership/advisor-sudhanshu-shukla.png" alt="Portrait of Sudhanshu Shukla, Digital Marketing Advisor" loading="lazy" data-fallback="Upload Sudhanshu Shukla's Photo"></div>
-            <h3>Sudhanshu Shukla (Saksham)</h3>
-            <p class="designation">Digital Marketing Advisor</p>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="sec" id="brands" aria-labelledby="t-br"><div class="wrap">
+<div class="head rv"><h2 id="t-br">Our Brands &amp; Partners</h2><p>Brands featured in our beverage and dairy range.</p></div>
+<ul class="bg rv" id="brG"></ul>
+<p class="note">Brand names belong to their respective owners and are listed for product reference only. They do not imply an official partnership.</p>
+</div></section>
 
-    <!-- BRANDS -->
-    <section class="section" id="partners" aria-labelledby="partnersTitle">
-      <div class="container">
-        <header class="section-head reveal">
-          <h2 id="partnersTitle">Our Brands &amp; Partners</h2>
-          <p>Brands available through our beverage and dairy range.</p>
-        </header>
-        <ul class="brand-grid reveal" id="brandGrid">
-          <li class="brand-badge" data-logo="assets/images/brands/amul.png"><span>Amul India</span></li>
-          <li class="brand-badge" data-logo="assets/images/brands/parag.png"><span>Parag</span></li>
-          <li class="brand-badge" data-logo="assets/images/brands/coca-cola.png"><span>Coca-Cola</span></li>
-          <li class="brand-badge" data-logo="assets/images/brands/thums-up.png"><span>Thums Up</span></li>
-          <li class="brand-badge" data-logo="assets/images/brands/frooti.png"><span>Frooti</span></li>
-          <li class="brand-badge" data-logo="assets/images/brands/sprite.png"><span>Sprite</span></li>
-          <li class="brand-badge" data-logo="assets/images/brands/maaza.png"><span>Maaza</span></li>
-          <li class="brand-badge" data-logo="assets/images/brands/mirinda.png"><span>Mirinda</span></li>
-          <li class="brand-badge" data-logo="assets/images/brands/pepsi.png"><span>Pepsi</span></li>
-        </ul>
-        <p class="fine-print">Brand names belong to their respective owners and are shown for product reference only.</p>
-      </div>
-    </section>
+<section class="sec dk" id="booking" aria-labelledby="t-bo"><div class="wrap">
+<div class="head rv"><h2 id="t-bo">Let's Make Your Celebration Special.</h2><p>Share your requirement and we will take it forward on WhatsApp.</p></div>
+<form class="fc rv" id="bf" novalidate>
+<div class="fg">
+<div><label for="fn">Customer Name *</label><input id="fn" autocomplete="name" required><span class="err"></span></div>
+<div><label for="fm">Mobile Number *</label><input id="fm" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required><span class="err"></span></div>
+<div><label for="fd">Business Division *</label><select id="fd" required><option value="">Select division</option><option>Tiwari Bakery</option><option>Tiwari Corp</option></select><span class="err"></span></div>
+<div><label for="fc">Product Category *</label><select id="fc" required disabled><option value="">Select a division first</option></select><span class="err"></span></div>
+<div><label for="fp">Product Name</label><input id="fp" placeholder="e.g. Chocolate Cake"></div>
+<div><label for="fdt">Required Date *</label><input id="fdt" type="date" required><span class="err"></span></div>
+<div><label for="fq">Quantity *</label><input id="fq" placeholder="e.g. 1 kg, 2 boxes" required><span class="err"></span></div>
+<div class="fw"><label for="fs">Special Instructions</label><textarea id="fs" rows="3" placeholder="Flavour, message on cake, delivery time…"></textarea></div>
+</div>
+<button class="btn w" type="submit" id="fsub">Send Enquiry on WhatsApp</button>
+<p id="st" role="status" aria-live="polite"></p>
+<p class="note">Your enquiry will be shared through WhatsApp. Final confirmation is subject to availability.</p>
+</form></div></section>
 
-    <!-- BOOKING -->
-    <section class="section section-dark" id="booking" aria-labelledby="bookingTitle">
-      <div class="container booking-wrap">
-        <header class="section-head reveal">
-          <h2 id="bookingTitle">Let's Make Your Celebration Special.</h2>
-          <p>Tell us what you need and we will continue the conversation on WhatsApp.</p>
-        </header>
-        <form class="form-card reveal" id="bookingForm" novalidate>
-          <div class="form-grid">
-            <div class="field"><label for="bkName">Customer Name *</label><input type="text" id="bkName" name="name" autocomplete="name" required><span class="error" id="bkNameErr" role="alert"></span></div>
-            <div class="field"><label for="bkMobile">Mobile Number *</label><input type="tel" id="bkMobile" name="mobile" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile number" required><span class="error" id="bkMobileErr" role="alert"></span></div>
-            <div class="field"><label for="bkDivision">Product Division *</label>
-              <select id="bkDivision" name="division" required>
-                <option value="">Select division</option>
-                <option value="Tiwari Bakery">Tiwari Bakery</option>
-                <option value="Tiwari Corp">Tiwari Corp</option>
-              </select><span class="error" id="bkDivisionErr" role="alert"></span></div>
-            <div class="field"><label for="bkCategory">Product Category *</label>
-              <select id="bkCategory" name="category" required disabled><option value="">Select division first</option></select><span class="error" id="bkCategoryErr" role="alert"></span></div>
-            <div class="field"><label for="bkProduct">Product Name</label><input type="text" id="bkProduct" name="product" placeholder="e.g. Chocolate Cake"></div>
-            <div class="field"><label for="bkDate">Booking / Enquiry Date *</label><input type="date" id="bkDate" name="date" required><span class="error" id="bkDateErr" role="alert"></span></div>
-            <div class="field"><label for="bkQty">Required Quantity *</label><input type="text" id="bkQty" name="quantity" placeholder="e.g. 1 kg, 2 boxes" required><span class="error" id="bkQtyErr" role="alert"></span></div>
-            <div class="field field-wide"><label for="bkMessage">Message / Special Instructions</label><textarea id="bkMessage" name="message" rows="4" placeholder="Flavour, message on cake, delivery time…"></textarea></div>
-          </div>
-          <button type="submit" class="btn btn-gold btn-block" id="bkSubmit">Send Enquiry on WhatsApp</button>
-          <p class="form-status" id="bkStatus" role="status" aria-live="polite"></p>
-          <p class="fine-print">Your enquiry will be shared through WhatsApp. Final order confirmation is subject to availability and confirmation.</p>
-        </form>
-      </div>
-    </section>
+<section class="sec dk" id="contact" aria-labelledby="t-ct" style="padding-top:0"><div class="wrap cg">
+<div class="rv"><h2 id="t-ct">Contact Us</h2><a class="ph-no" href="tel:+919005806464">9005806464</a>
+<div class="acts"><a class="btn" href="tel:+919005806464">Call Now</a><a class="btn o" href="https://wa.me/919005806464" target="_blank" rel="noopener">WhatsApp Inquiry</a><a class="btn o" href="#booking">Send Enquiry</a></div></div>
+<div class="cb rv"><h3>Business enquiries</h3><p>Custom cakes, celebration hampers, bakery snacks, and beverage or dairy requirements. Call or message us and we will get back to you.</p></div>
+</div></section>
+</main>
 
-    <!-- CONTACT -->
-    <section class="section" id="contact" aria-labelledby="contactTitle">
-      <div class="container contact-grid">
-        <div class="contact-info reveal">
-          <h2 id="contactTitle">Get in Touch</h2>
-          <p>For orders, bulk requirements or business enquiries, call or message us directly.</p>
-          <p class="contact-phone"><a href="tel:+919005806464">9005806464</a></p>
-          <div class="hero-actions">
-            <a class="btn btn-dark" href="tel:+919005806464">Call Now</a>
-            <a class="btn btn-gold" href="https://wa.me/919005806464" target="_blank" rel="noopener">Chat on WhatsApp</a>
-          </div>
-          <dl class="biz-details">
-            <dt>Business</dt><dd>TIWARI BAKES &amp; CORP (Tiwari Bakery)</dd>
-            <dt>Enquiries</dt><dd>Custom cakes, celebration hampers, bakery snacks, beverage and dairy supply</dd>
-          </dl>
-        </div>
-        <form class="form-card reveal" id="contactForm" novalidate>
-          <h3>Send a Message</h3>
-          <div class="field"><label for="ctName">Your Name *</label><input type="text" id="ctName" autocomplete="name" required><span class="error" id="ctNameErr" role="alert"></span></div>
-          <div class="field"><label for="ctMobile">Mobile Number *</label><input type="tel" id="ctMobile" inputmode="numeric" autocomplete="tel" maxlength="14" required><span class="error" id="ctMobileErr" role="alert"></span></div>
-          <div class="field"><label for="ctMessage">Message *</label><textarea id="ctMessage" rows="4" required></textarea><span class="error" id="ctMessageErr" role="alert"></span></div>
-          <button type="submit" class="btn btn-dark btn-block">Send via WhatsApp</button>
-          <p class="form-status" id="ctStatus" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-  </main>
+<footer><div class="wrap">
+<div class="fgd">
+<div><a class="brand" href="#home"><span class="logo">T</span><span class="bn">TIWARI BAKES &amp; CORP</span></a><p>A modern bakery and food &amp; beverage business built on quality, taste, freshness and customer satisfaction.</p></div>
+<div><h4>Quick Links</h4><ul id="fq1"></ul></div>
+<div><h4>Bakery &amp; Corp</h4><ul><li><a href="#bakery">Cakes &amp; Pastries</a></li><li><a href="#bakery">Snacks &amp; Hampers</a></li><li><a href="#corp">Soft &amp; Cold Drinks</a></li><li><a href="#corp">Milk &amp; Dairy</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+919005806464">9005806464</a></li><li><a href="https://wa.me/919005806464" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+</div>
+<div class="fb2"><span>© <span id="yr">2026</span> TIWARI BAKES &amp; CORP. All rights reserved.</span><i>Website Crafted by Shrishant</i></div>
+</div></footer>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <a href="#home" class="brand" aria-label="Tiwari Bakes &amp; Corp – Home"><span class="brand-logo" aria-hidden="true">T</span><span class="brand-text">TIWARI BAKES &amp; CORP</span></a>
-        <p>A modern bakery and food &amp; beverage business combining quality, taste, freshness and customer satisfaction.</p>
-      </div>
-      <nav aria-label="Bakery links"><h3>Bakery</h3>
-        <ul><li><a href="#bakery" data-footer-filter="cakes">Cakes</a></li><li><a href="#bakery" data-footer-filter="pastries">Pastries</a></li><li><a href="#bakery" data-footer-filter="snacks">Snacks</a></li><li><a href="#bakery" data-footer-filter="hampers">Gift Hampers</a></li></ul></nav>
-      <nav aria-label="Corp links"><h3>Tiwari Corp</h3>
-        <ul><li><a href="#corp">Soft &amp; Cold Drinks</a></li><li><a href="#corp">Milk &amp; Milk Products</a></li><li><a href="#corp">Dairy Products</a></li><li><a href="#partners">Brands</a></li></ul></nav>
-      <nav aria-label="Footer navigation"><h3>Contact</h3>
-        <ul><li><a href="tel:+919005806464">9005806464</a></li><li><a href="https://wa.me/919005806464" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#leadership">Leadership</a></li><li><a href="#booking">Order Enquiry</a></li></ul></nav>
-    </div>
-    <div class="container footer-bottom">
-      <p>&copy; <span id="year">2026</span> TIWARI BAKES &amp; CORP. All rights reserved.</p>
-      <p class="credit">Website Crafted by Shrishant</p>
-    </div>
-  </footer>
+<a class="wa" href="https://wa.me/919005806464" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9c1.8 1 3.800 1.500 5.600 1.500 6.900 0 12.600-5.600 12.600-12.500S22.900 3 16 3zm0 22.900c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.400 1.100 1.200-4.300-.3-.4a10 10 0 0 1-1.500-5.300C5.600 9.900 10.300 5.300 16 5.300s10.400 4.600 10.400 10.300S21.700 25.900 16 25.900zm5.700-7.600c-.3-.2-1.800-.9-2.100-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.400 8.400 0 0 1-4.200-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.400 1 2.800 1.200 3 2 3.100 4.900 4.300c1.800.8 2.500.8 3.400.7.500-.1 1.800-.7 2-1.400s.2-1.300.2-1.400-.3-.2-.6-.4z"/></svg></a>
+<button class="up" id="up" aria-label="Back to top" hidden>↑</button>
+<div class="mc"><a href="tel:+919005806464">Call</a><a href="https://wa.me/919005806464" target="_blank" rel="noopener">WhatsApp</a><a href="#booking">Order Now</a></div>
 
-  <!-- Floating actions -->
-  <a class="whatsapp-float" href="https://wa.me/919005806464" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
-  <button class="back-to-top" id="backToTop" aria-label="Back to top" hidden>↑</button>
-  <div class="mobile-cta" aria-label="Quick contact">
-    <a href="tel:+919005806464">Call</a>
-    <a href="https://wa.me/919005806464" target="_blank" rel="noopener">WhatsApp</a>
-    <a href="#booking">Enquire</a>
-  </div>
+<div class="ov" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmT" hidden>
+<div class="mp"><button class="x" data-x aria-label="Close product details">×</button><div class="m" id="pmI"></div>
+<div class="b"><span class="chip" id="pmC"></span><h3 id="pmT"></h3><p id="pmD"></p><p class="pr">Enquire for Price</p><a class="btn" id="pmA" target="_blank" rel="noopener" href="#">Enquire on WhatsApp</a></div></div></div>
 
-  <!-- Product modal -->
-  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-    <div class="modal-backdrop" data-close></div>
-    <div class="modal-panel">
-      <button class="modal-close" data-close aria-label="Close product details">×</button>
-      <div class="modal-media"><img id="modalImg" src="" alt=""></div>
-      <div class="modal-body">
-        <p class="chip" id="modalCategory"></p>
-        <h3 id="modalTitle"></h3>
-        <p id="modalDesc"></p>
-        <p class="price-note">Enquire for Price</p>
-        <a class="btn btn-gold" id="modalEnquire" href="#" target="_blank" rel="noopener">Enquire on WhatsApp</a>
-      </div>
-    </div>
-  </div>
+<div class="ov lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+<button class="x" data-x aria-label="Close viewer">×</button><button class="nv pv" id="lp" aria-label="Previous image">‹</button>
+<figure><img id="lI" src="" alt=""><figcaption id="lC"></figcaption></figure><button class="nv nx" id="ln" aria-label="Next image">›</button></div>
 
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image gallery viewer" hidden>
-    <button class="lb-close" id="lbClose" aria-label="Close gallery">×</button>
-    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image">‹</button>
-    <figure><img id="lbImg" src="" alt=""><figcaption id="lbCaption"></figcaption></figure>
-    <button class="lb-nav lb-next" id="lbNext" aria-label="Next image">›</button>
-  </div>
-
-  <noscript><p class="noscript">Please enable JavaScript to browse products. You can still call 9005806464 or message us on WhatsApp.</p></noscript>
-
-  <script src="js/products.js" defer></script>
-  <script src="js/booking.js" defer></script>
-  <script src="js/main.js" defer></script>
+<script>
+(function(){
+'use strict';
+var WA='919005806464',$=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function wa(t){return'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+/* ---------- DATA (edit here to add products / images) ---------- */
+var BK={cakes:'Cakes',pastries:'Pastries',velvet:'Velvet & Specials',snacks:'Snacks',hampers:'Gift Hampers'};
+var CP={'soft-drinks':'Soft Drinks','cold-drinks':'Cold Drinks',milk:'Milk','milk-products':'Milk Products',dairy:'Dairy Products',beverages:'Other Beverages'};
+var BP=[
+['cakes','Birthday Cakes','birthday-cake','Freshly baked cakes to make every birthday memorable.'],
+['cakes','Photo Cakes','photo-cake','Your favourite picture, printed beautifully on a soft cake.'],
+['cakes','Chocolate Cakes','chocolate-cake','Rich, moist chocolate cakes for true chocolate lovers.'],
+['cakes','Cherry Cakes','cherry-cake','Classic cakes finished with sweet, glossy cherries.'],
+['cakes','Customized Cakes','custom-cake','Designed around your theme, message and occasion.'],
+['cakes','Celebration Cakes','celebration-cake','Centrepiece cakes for anniversaries and special days.'],
+['pastries','Chocolate Pastry','chocolate-pastry','Soft sponge layered with smooth chocolate cream.'],
+['pastries','Pineapple Pastry','pineapple-pastry','Light, fruity pastry with fresh pineapple flavour.'],
+['pastries','Cream Pastry','cream-pastry','Fluffy sponge with silky whipped cream.'],
+['pastries','Other Pastries','pastry','More pastry flavours, available on request.'],
+['velvet','Red Velvet Cakes','red-velvet','Velvety red sponge with creamy frosting.'],
+['velvet','Special Cakes','special-cake','Bakery specials prepared for select occasions.'],
+['velvet','Signature Creations','signature','Our own signature bakery creations.'],
+['snacks','Patties','patties','Warm, flaky patties with savoury fillings.'],
+['snacks','Puffs','puffs','Crisp, buttery puffs, ideal with tea.'],
+['snacks','Bakery Snacks','bakery-snacks','Everyday bakery snacks for quick bites.'],
+['snacks','Other Snacks','other-snacks','More snacks available on request.'],
+['hampers','Celebration Hampers','celebration-hamper','Thoughtfully arranged hampers for celebrations.'],
+['hampers','Gift Hampers','gift-hamper','Bakery gift hampers for family and friends.'],
+['hampers','Special Occasion Hampers','occasion-hamper','Custom hampers for festivals and special occasions.']
+].map(function(a){return{c:a[0],n:a[1],i:'assets/images/bakery/'+a[0]+'/'+a[2]+'-01.jpg',d:a[3],l:BK[a[0]],div:'Tiwari Bakery'}});
+var CPD=[
+['soft-drinks','Soft Drinks','soft-drinks','Popular soft drinks in a range of flavours.'],
+['cold-drinks','Cold Drinks','cold-drinks','Chilled cold drinks for every season.'],
+['milk','Milk','milk','Everyday milk for homes and businesses.'],
+['milk-products','Milk Products','milk-products','Milk-based products for daily needs.'],
+['dairy','Dairy Products','dairy','Dairy essentials, available on enquiry.'],
+['beverages','Other Beverages','beverages','Juices and other refreshing beverages.']
+].map(function(a){return{c:a[0],n:a[1],i:'assets/images/corp/'+a[0]+'/'+a[2]+'-01.jpg',d:a[3],l:CP[a[0]],div:'Tiwari Corp'}});
+var GC={cakes:'Cakes',pastries:'Pastries',velvet:'Velvet & Specials',snacks:'Snacks',hampers:'Gift Hampers',beverages:'Beverages',business:'Business Highlights'};
+var GL=[];Object.keys(GC).forEach(function(k){[1,2].forEach(function(n){GL.push({c:k,n:GC[k]+' '+n,i:'assets/images/gallery/'+k+'/'+k+'-0'+n+'.jpg',l:GC[k]})})});
+var BR=['Amul India','Parag','Coca-Cola','Thums Up','Frooti','Sprite','Maaza','Mirinda','Pepsi'];
+var NAV=[['home','Home'],['about','About'],['bakery','Bakery'],['corp','Tiwari Corp'],['gallery','Gallery'],['leadership','Leadership'],['brands','Brands & Partners'],['contact','Contact']];
+/* ---------- helpers ---------- */
+function fb(img){var d=document.createElement('div');d.className='ph';d.textContent=img.dataset.ph||img.alt;if(img.parentNode)img.replaceWith(d)}
+function guard(img){if(!img.dataset.ph)return;img.addEventListener('error',function(){fb(img)},{once:true});if(img.complete&&!img.naturalWidth&&img.currentSrc!==''&&img.dataset.ph)fb(img)}
+function filters(box,map,cb){var h='<button class="fb" aria-pressed="true" data-f="all">All</button>';Object.keys(map).forEach(function(k){h+='<button class="fb" aria-pressed="false" data-f="'+k+'">'+esc(map[k])+'</button>'});box.innerHTML=h;
+box.addEventListener('click',function(e){var b=e.target.closest('.fb');if(!b)return;$$('.fb',box).forEach(function(x){x.setAttribute('aria-pressed',x===b)});cb(b.dataset.f)})}
+/* ---------- nav ---------- */
+$('#navList').innerHTML=NAV.map(function(n){return'<li><a class="nl" href="#'+n[0]+'">'+n[1]+'</a></li>'}).join('')+'<li><a class="btn sm" href="#booking">Order Now</a></li>';
+$('#fq1').innerHTML=NAV.slice(0,6).map(function(n){return'<li><a href="#'+n[0]+'">'+n[1]+'</a></li>'}).join('');
+var burger=$('#burger'),nav=$('#nav');
+function menu(o){nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu')}
+burger.addEventListener('click',function(){menu(!nav.classList.contains('open'))});
+nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+var hdr=$('#top'),up=$('#up');
+function scr(){var y=window.scrollY;hdr.classList.toggle('s',y>40||nav.classList.contains('open'));up.hidden=y<700}
+window.addEventListener('scroll',scr,{passive:true});scr();
+up.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+var links=$$('a.nl');
+if('IntersectionObserver'in window){
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+NAV.forEach(function(n){var s=document.getElementById(n[0]);if(s)so.observe(s)});
+var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.12});
+$$('.rv').forEach(function(el){ro.observe(el)})}else{$$('.rv').forEach(function(el){el.classList.add('in')})}
+/* ---------- products ---------- */
+function card(p,idx,list){return'<article class="card" data-c="'+p.c+'"><div class="m"><img src="'+p.i+'" alt="'+esc(p.n)+' – '+esc(p.l)+'" loading="lazy" data-ph="'+esc(p.n)+'"></div><div class="b"><span class="chip">'+esc(p.l)+'</span><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><span class="pr">Enquire for Price</span><div class="a"><button class="btn sm l" data-v="'+idx+'">View Details</button><a class="btn sm" target="_blank" rel="noopener" href="'+wa('Hello Tiwari Bakes & Corp, I would like to enquire about: '+p.n+' ('+p.div+' – '+p.l+').')+'">Enquire on WhatsApp</a></div></div></article>'}
+function grid(el,list){el.innerHTML=list.map(function(p,i){return card(p,i)}).join('');$$('img',el).forEach(guard);el._l=list}
+function setup(fbox,gbox,map,list){var g=$(gbox);filters($(fbox),map,function(f){g.style.opacity=0;setTimeout(function(){grid(g,f==='all'?list:list.filter(function(p){return p.c===f}));g.style.opacity=1},160)});g.style.transition='opacity .16s';$(fbox+' .fb').setAttribute('aria-pressed','true');grid(g,list);
+g.addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(b)openPM(g._l[+b.dataset.v],b)})}
+setup('#bkF','#bkG',BK,BP);setup('#cpF','#cpG',CP,CPD);
+/* ---------- modal / lightbox ---------- */
+var pm=$('#pm'),lb=$('#lb'),last=null,cur=null;
+function lock(o){document.body.style.overflow=o?'hidden':''}
+function openOv(o,t){last=t||document.activeElement;o.hidden=false;lock(true);var c=$('[data-x]',o);if(c)c.focus()}
+function closeOv(o){o.hidden=true;lock(false);if(last&&last.focus)last.focus()}
+function openPM(p,t){$('#pmI').innerHTML='<img src="'+p.i+'" alt="'+esc(p.n)+'" data-ph="'+esc(p.n)+'">';guard($('#pmI img'));$('#pmC').textContent=p.l;$('#pmT').textContent=p.n;$('#pmD').textContent=p.d;$('#pmA').href=wa('Hello Tiwari Bakes & Corp, I would like to enquire about: '+p.n+' ('+p.div+' – '+p.l+').');openOv(pm,t)}
+[pm,lb].forEach(function(o){o.addEventListener('click',function(e){if(e.target===o||e.target.hasAttribute('data-x'))closeOv(o)})});
+function trap(e,o){var f=$$('button,a[href]',o).filter(function(x){return x.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+/* gallery */
+var gl=$('#glG'),gv=GL,gi=0;
+filters($('#glF'),GC,function(f){gv=f==='all'?GL:GL.filter(function(p){return p.c===f});drawG()});
+function drawG(){gl.innerHTML=gv.map(function(p,i){return'<button class="gi" data-g="'+i+'" aria-label="View '+esc(p.n)+'"><img src="'+p.i+'" alt="'+esc(p.n)+'" loading="lazy" data-ph="'+esc(p.n)+'"><span>'+esc(p.l)+'</span></button>'}).join('');$$('img',gl).forEach(guard)}
+drawG();
+gl.addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(b){gi=+b.dataset.g;showL();openOv(lb,b)}});
+function showL(){var p=gv[gi],i=$('#lI');i.src=p.i;i.alt=p.n;i.onerror=function(){i.onerror=null;i.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="100%" height="100%" fill="#F3E9DA"/><text x="50%" y="50%" fill="#684333" font-family="Georgia" font-size="28" text-anchor="middle">'+p.n+' – image coming soon</text></svg>')};$('#lC').textContent=p.n+' ('+(gi+1)+'/'+gv.length+')'}
+function step(d){gi=(gi+d+gv.length)%gv.length;showL()}
+$('#lp').addEventListener('click',function(){step(-1)});$('#ln').addEventListener('click',function(){step(1)});
+document.addEventListener('keydown',function(e){var o=!pm.hidden?pm:!lb.hidden?lb:null;if(!o)return;
+if(e.key==='Escape')closeOv(o);else if(e.key==='Tab')trap(e,o);else if(o===lb&&e.key==='ArrowLeft')step(-1);else if(o===lb&&e.key==='ArrowRight')step(1)});
+/* ---------- brands & static images ---------- */
+$('#brG').innerHTML=BR.map(function(b){var s=b.toLowerCase().replace(/[^a-z]+/g,'-');return'<li class="bd" data-logo="assets/images/brands/'+s+'.png" data-name="'+esc(b)+'">'+esc(b)+'</li>'}).join('');
+$$('.bd').forEach(function(li){var im=new Image();im.onload=function(){li.innerHTML='';im.alt=li.dataset.name+' logo';li.appendChild(im)};im.src=li.dataset.logo});
+$$('img[data-ph]').forEach(guard);
+var hi=$('[data-hero]');hi.addEventListener('error',function(){hi.style.display='none'});if(hi.complete&&!hi.naturalWidth)hi.style.display='none';
+var lg=$('.logo img');if(lg){lg.addEventListener('error',function(){lg.remove()},{once:true})}
+$('#yr').textContent=new Date().getFullYear();
+/* ---------- booking ---------- */
+var cats={'Tiwari Bakery':Object.keys(BK).map(function(k){return BK[k]}),'Tiwari Corp':Object.keys(CP).map(function(k){return CP[k]})};
+var fd=$('#fd'),fcat=$('#fc'),fdt=$('#fdt'),form=$('#bf'),st=$('#st');
+fdt.min=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+fd.addEventListener('change',function(){var l=cats[fd.value];fcat.disabled=!l;fcat.innerHTML='<option value="">'+(l?'Select category':'Select a division first')+'</option>'+(l||[]).map(function(c){return'<option>'+esc(c)+'</option>'}).join('')});
+function bad(el,m){el.classList.toggle('bad',!!m);el.setAttribute('aria-invalid',!!m);var s=el.parentNode.querySelector('.err');if(s)s.textContent=m||'';return!m}
+form.addEventListener('submit',function(e){e.preventDefault();
+var m=$('#fm').value.replace(/[\s-]/g,'').replace(/^(\+?91|0)/,'');
+var ok=[bad($('#fn'),$('#fn').value.trim().length<2?'Please enter your name.':''),bad($('#fm'),/^[6-9]\d{9}$/.test(m)?'':'Enter a valid 10-digit mobile number.'),bad(fd,fd.value?'':'Select a division.'),bad(fcat,fcat.value?'':'Select a category.'),bad(fdt,fdt.value?'':'Select a date.'),bad($('#fq'),$('#fq').value.trim()?'':'Enter the quantity.')].every(Boolean);
+if(!ok){st.className='no';st.textContent='Please correct the highlighted fields.';var f=$('.bad',form);if(f)f.focus();return}
+var b=$('#fsub');b.disabled=true;b.textContent='Opening WhatsApp…';
+var d=fdt.value.split('-').reverse().join('/');
+var t='*New Enquiry – Tiwari Bakes & Corp*\n\nName: '+$('#fn').value.trim()+'\nMobile: '+m+'\nDivision: '+fd.value+'\nCategory: '+fcat.value+'\nProduct: '+($('#fp').value.trim()||'Not specified')+'\nRequired Date: '+d+'\nQuantity: '+$('#fq').value.trim()+'\nInstructions: '+($('#fs').value.trim()||'None')+'\n\nThis is an enquiry, not a confirmed order.';
+var w=window.open(wa(t),'_blank','noopener');
+st.className='ok';st.textContent=w?'WhatsApp has opened with your enquiry. Please press send there. Final confirmation is subject to availability.':'Your enquiry is ready. If WhatsApp did not open, tap the green WhatsApp button and send the message.';
+if(!w)setTimeout(function(){location.href=wa(t)},1200);
+setTimeout(function(){b.disabled=false;b.textContent='Send Enquiry on WhatsApp'},1500)});
+$$('input,select,textarea',form).forEach(function(el){el.addEventListener('input',function(){if(el.classList.contains('bad'))bad(el,'')})});
+})();
+</script>
 </body>
 </html>

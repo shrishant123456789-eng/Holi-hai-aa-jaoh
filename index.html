@@ -1,374 +1,517 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tiwari Bakes &amp; Corp | Tiwari Bakery – Cakes, Pastries, Beverages &amp; Dairy</title>
-<meta name="description" content="Tiwari Bakes &amp; Corp: Tiwari Bakery cakes, pastries, snacks and gift hampers, plus Tiwari Corp beverages and dairy. Enquire on WhatsApp 9005806464.">
-<meta name="theme-color" content="#43291F">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiwari Bakes &amp; Corp | Tiwari Bakery – Cakes, Pastries, Snacks &amp; Beverages</title>
+<meta name="description" content="Tiwari Bakes & Corp brings together Tiwari Bakery (cakes, pastries, snacks, gift hampers) and Tiwari Corp (beverages and dairy). Enquire on WhatsApp: 9956002696.">
+<meta name="theme-color" content="#174D38">
+<meta property="og:title" content="Tiwari Bakes & Corp | Tiwari Bakery">
+<meta property="og:description" content="Crafted With Passion. Served With Excellence.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tiwari Bakes &amp; Corp | Tiwari Bakery">
-<meta property="og:description" content="Crafted with passion. Served with excellence.">
-<meta property="og:image" content="assets/images/hero-bakery.jpg">
+<meta property="og:image" content="assets/images/logo.png">
 <link rel="icon" href="assets/images/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ivory:#FFF9F0;--cream:#F3E9DA;--cocoa:#43291F;--choc:#684333;--gold:#C69A52;--dark:#211712;--text:#30231E;--muted:#82766D;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--hh:68px}
+:root{--white:#fff;--ivory:#FFFDF7;--cream:#FFF4E4;--sgreen:#E1F1E5;--green:#268653;--dgreen:#174D38;--syellow:#FFF0B8;--gold:#D5A33F;--sblue:#E2EFFB;--sky:#4C91CA;--dblue:#234A70;--cocoa:#43291F;--choc:#684333;--dark:#211712;--serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:var(--hh)}
-body{font:400 1rem/1.65 var(--sans);color:var(--text);background:var(--ivory);overflow-x:hidden;padding-bottom:56px}
-img{max-width:100%;display:block}a{color:inherit;text-decoration:none}ul{list-style:none}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--dark);padding:.6rem 1rem;z-index:200}.skip:focus{left:0}
-.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1}
-h2{font-size:clamp(2rem,5vw,3.2rem);color:var(--cocoa)}
-.sec{padding:clamp(3.5rem,9vw,6.5rem) 0}.sec.cr{background:var(--cream)}.sec.dk{background:var(--dark);color:var(--cream)}.dk h2{color:var(--ivory)}
-.head{max-width:720px;margin-bottom:2.2rem}.head p{color:var(--muted);margin-top:.8rem}.dk .head p{color:#bfb2a4}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1.5rem;border:1px solid var(--gold);background:var(--gold);color:var(--dark);font-weight:600;font-size:.92rem;letter-spacing:.02em;cursor:pointer;transition:transform .25s,background .25s,color .25s}
-.btn:hover{transform:translateY(-2px);background:var(--cocoa);border-color:var(--cocoa);color:var(--ivory)}
-.btn.o{background:transparent;color:var(--ivory);border-color:rgba(255,249,240,.55)}.btn.o:hover{background:var(--ivory);color:var(--cocoa);border-color:var(--ivory)}
-.btn.d{background:var(--cocoa);border-color:var(--cocoa);color:var(--ivory)}.btn.d:hover{background:var(--gold);border-color:var(--gold);color:var(--dark)}
-.btn.sm{min-height:40px;padding:.5rem 1rem;font-size:.85rem}.btn.l{background:transparent;color:var(--cocoa);border-color:var(--cocoa)}.btn.l:hover{background:var(--cocoa);color:var(--ivory)}
-.dk .btn.l{color:var(--cream);border-color:rgba(243,233,218,.5)}.dk .btn.l:hover{background:var(--cream);color:var(--dark)}
-.btn.w{width:100%}
-/* header */
-header.top{position:fixed;inset:0 0 auto;height:var(--hh);z-index:100;transition:background .3s,box-shadow .3s}
-header.top.s{background:rgba(33,23,18,.96);box-shadow:0 6px 24px rgba(0,0,0,.25)}
-.hin{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.brand{display:flex;align-items:center;gap:.7rem;color:var(--ivory)}
-.logo{width:38px;height:38px;border:1px solid var(--gold);display:grid;place-items:center;font:600 1.4rem var(--serif);color:var(--gold);overflow:hidden}.logo img{width:100%;height:100%;object-fit:cover}
-.bn{font:600 1.05rem var(--serif);letter-spacing:.12em}
-nav.main ul{display:flex;gap:1.4rem;align-items:center}
-nav.main a.nl{color:var(--cream);font-size:.84rem;padding:.4rem 0;border-bottom:1px solid transparent;transition:.25s}
-nav.main a.nl:hover,nav.main a.nl.on{color:var(--gold);border-color:var(--gold)}
-.burger{display:none;width:46px;height:46px;background:none;border:0;cursor:pointer;position:relative}
-.burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--ivory);transition:.3s}
-.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
-.burger[aria-expanded=true] span:nth-child(1){top:22px;transform:rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){top:22px;transform:rotate(-45deg)}
-/* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;background:var(--dark);color:var(--ivory);overflow:hidden;padding:calc(var(--hh) + 2rem) 0 5rem}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;animation:zoom 14s ease-out both}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(33,23,18,.92),rgba(33,23,18,.35))}
-.deco{position:absolute;right:-2%;bottom:-6%;font:700 clamp(10rem,32vw,28rem)/1 var(--serif);color:rgba(198,154,82,.09);z-index:1;animation:float 9s ease-in-out infinite;pointer-events:none}
-.hc{position:relative;z-index:2;max-width:760px}
-.hc>*{animation:up .9s both}.hc>:nth-child(2){animation-delay:.12s}.hc>:nth-child(3){animation-delay:.24s}.hc>:nth-child(4){animation-delay:.36s}
-.kick{color:var(--gold);letter-spacing:.3em;font-size:.8rem;margin-bottom:1rem}
-.hero h1{font-size:clamp(2.6rem,8vw,5.4rem);margin-bottom:1.2rem}
-.hero p.lead{font-size:clamp(1rem,2.2vw,1.2rem);color:#e6d9c8;max-width:560px;margin-bottom:2rem}
-.acts{display:flex;flex-wrap:wrap;gap:.8rem}
-.scroll{position:absolute;bottom:1.4rem;left:50%;z-index:2;width:26px;height:42px;border:1px solid var(--gold);border-radius:14px;transform:translateX(-50%)}
-.scroll::after{content:"";position:absolute;top:8px;left:11px;width:2px;height:8px;background:var(--gold);animation:dot 1.8s infinite}
-@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes zoom{from{transform:scale(1.1)}to{transform:scale(1)}}
-@keyframes float{50%{transform:translateY(-18px)}}
-@keyframes dot{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
-@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-/* about */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
-.div{display:grid;grid-template-columns:1fr;border:1px solid rgba(67,41,31,.18);background:#fff;transition:transform .35s,box-shadow .35s}
-.div:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(67,41,31,.14)}
-.div .m{aspect-ratio:16/10;overflow:hidden}.div .m img{width:100%;height:100%;object-fit:cover}
-.div .b{padding:1.6rem}.div h3{font-size:2rem;color:var(--cocoa);margin-bottom:.5rem}.div p{color:var(--muted);margin-bottom:1.2rem}
-.div.c{background:var(--dark);border-color:var(--gold)}.div.c h3{color:var(--gold)}.div.c p{color:#bfb2a4}
-/* filters / cards */
-.flt{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
-.fb{min-height:42px;padding:.45rem 1.1rem;border:1px solid currentColor;background:transparent;cursor:pointer;font-size:.88rem;transition:.25s;color:var(--choc)}
-.dk .fb{color:var(--cream)}.fb:hover{border-color:var(--gold)}
-.fb[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--dark)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.4rem}
-.card{background:#fff;border:1px solid rgba(67,41,31,.14);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,opacity .3s;animation:pop .4s both;color:var(--text)}
-.card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(33,23,18,.16)}
-.dk .card{border-color:rgba(198,154,82,.3)}
-.card .m{aspect-ratio:4/3;overflow:hidden;background:var(--cream)}.card .m img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .m img{transform:scale(1.06)}
-.card .b{padding:1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
-.chip{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
-.card h3{font-size:1.5rem;color:var(--cocoa)}.card p{color:var(--muted);font-size:.92rem;flex:1}.card .pr{font-size:.82rem;color:var(--choc);font-weight:600}
-.card .a{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}.card .a .btn{flex:1;min-width:120px}
-.ph{width:100%;height:100%;min-height:120px;display:grid;place-items:center;text-align:center;padding:1rem;background:repeating-linear-gradient(45deg,var(--cream),var(--cream) 12px,#efe2cf 12px,#efe2cf 24px);color:var(--choc);font:600 1.1rem var(--serif);border:1px dashed var(--gold)}
-/* gallery */
-.gg{columns:3 240px;column-gap:1rem}
-.gi{break-inside:avoid;margin-bottom:1rem;display:block;width:100%;border:0;padding:0;background:var(--cream);cursor:zoom-in;position:relative;overflow:hidden}
-.gi:nth-child(3n+1){aspect-ratio:4/5}.gi:nth-child(3n+2){aspect-ratio:1}.gi:nth-child(3n){aspect-ratio:4/3}
-.gi img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.gi:hover img{transform:scale(1.06)}
-.gi span{position:absolute;left:0;right:0;bottom:0;padding:.5rem .8rem;background:rgba(33,23,18,.75);color:var(--ivory);font-size:.8rem;text-align:left}
-/* leaders */
-.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.6rem}
-.ld{background:var(--ivory);border:1px solid rgba(67,41,31,.18);text-align:center;padding:1.2rem 1.2rem 1.8rem;transition:.35s}
-.ld:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 18px 40px rgba(67,41,31,.14)}
-.ld .m{aspect-ratio:3/4;overflow:hidden;margin-bottom:1.2rem}.ld .m img{width:100%;height:100%;object-fit:cover}
-.ld h3{font-size:1.7rem;color:var(--cocoa)}.ld p{color:var(--gold);font-weight:600;font-size:.88rem;letter-spacing:.06em;margin-top:.4rem}
-/* brands */
-.bg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
-.bd{height:90px;display:grid;place-items:center;border:1px solid rgba(67,41,31,.18);background:#fff;font:600 1.3rem var(--serif);color:var(--cocoa);transition:.3s;padding:.5rem}.bd:hover{border-color:var(--gold);color:var(--gold)}.bd img{max-height:60px;object-fit:contain}
-.note{font-size:.8rem;color:var(--muted);margin-top:1rem}.dk .note{color:#a89b8d}
-/* forms */
-.fc{max-width:820px;margin-inline:auto;background:var(--ivory);color:var(--text);padding:clamp(1.3rem,4vw,2.4rem);border-top:3px solid var(--gold)}
-.fg{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem}.fw{grid-column:1/-1}
-label{display:block;font-size:.85rem;font-weight:600;margin-bottom:.3rem;color:var(--cocoa)}
-input,select,textarea{width:100%;min-height:46px;padding:.65rem .8rem;border:1px solid rgba(67,41,31,.35);background:#fff;border-radius:0}
-textarea{resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:2px solid rgba(198,154,82,.4)}
-.bad{border-color:#a33!important}.err{color:#a33;font-size:.78rem;min-height:1em;display:block;margin-top:.2rem}
-#st{margin-top:1rem;font-size:.92rem;font-weight:500;min-height:1.4em}#st.ok{color:#2f6b3a}#st.no{color:#a33}
-.fc .note{margin-top:.8rem}
-/* contact */
-.cg{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
-.ph-no{font:600 clamp(2.4rem,7vw,4rem) var(--serif);color:var(--gold);display:block;margin:.8rem 0 1.4rem}
-.cb{border:1px solid var(--gold);padding:1.8rem;background:rgba(255,249,240,.04)}.cb h3{font-size:1.6rem;color:var(--gold);margin-bottom:.6rem}.cb p{color:#bfb2a4}
-/* footer */
-footer{background:var(--dark);color:#bfb2a4;padding:3.5rem 0 1.2rem;border-top:3px solid var(--gold)}
-.fgd{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
-footer h4{font:600 1.2rem var(--serif);color:var(--ivory);margin-bottom:.8rem}footer li{margin-bottom:.4rem;font-size:.9rem}footer a:hover{color:var(--gold)}footer .brand{margin-bottom:.8rem}
-.fb2{border-top:1px solid rgba(198,154,82,.25);padding-top:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;font-size:.82rem}.fb2 i{font:italic 1rem var(--serif);color:var(--gold)}
-/* floating */
-.wa{position:fixed;right:1rem;bottom:72px;z-index:90;width:54px;height:54px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .25s}.wa:hover{transform:scale(1.08)}.wa svg{width:30px;height:30px;fill:#fff}
-.up{position:fixed;left:1rem;bottom:72px;z-index:90;width:46px;height:46px;border:1px solid var(--gold);background:var(--dark);color:var(--gold);cursor:pointer;font-size:1.2rem}.up[hidden]{display:none}
-.mc{position:fixed;inset:auto 0 0;z-index:95;display:none;grid-template-columns:repeat(3,1fr);background:var(--dark);border-top:1px solid var(--gold)}.mc a{padding:.9rem;text-align:center;color:var(--ivory);font-weight:600;font-size:.9rem;min-height:52px}.mc a:nth-child(2){background:var(--gold);color:var(--dark)}
-/* modal & lightbox */
-.ov{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:1rem;background:rgba(20,13,9,.88);animation:pop .25s both}.ov[hidden]{display:none}
-.mp{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(900px,100%);max-height:92vh;overflow:auto;background:var(--ivory)}
-.mp .m{min-height:260px;background:var(--cream)}.mp .m img{width:100%;height:100%;object-fit:cover}
-.mp .b{padding:2rem;display:flex;flex-direction:column;gap:.8rem;justify-content:center}.mp h3{font-size:2.2rem;color:var(--cocoa)}
-.x{position:absolute;top:.5rem;right:.5rem;z-index:3;width:44px;height:44px;border:0;background:var(--dark);color:var(--ivory);font-size:1.6rem;cursor:pointer}
-.lb figure{max-width:min(1000px,88vw);text-align:center}.lb img{max-height:80vh;margin:auto;object-fit:contain}.lb figcaption{color:var(--cream);margin-top:.6rem;font-size:.9rem}
-.lb .nv{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:60px;border:1px solid var(--gold);background:rgba(33,23,18,.7);color:var(--gold);font-size:2rem;cursor:pointer}.lb .pv{left:.6rem}.lb .nx{right:.6rem}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
-@media(max-width:960px){
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);color:var(--cocoa);background:var(--ivory);line-height:1.65;overflow-x:hidden;padding-bottom:64px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;color:var(--cocoa)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{width:min(1180px,92%);margin:auto}
+section{padding:72px 0}
+.sec-head{max-width:680px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(1.7rem,4.6vw,2.6rem)}
+.sec-head p{margin-top:10px;color:var(--choc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;border:2px solid transparent;font:700 .95rem var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(33,23,18,.2)}
+.b-gold{background:var(--gold);color:var(--dark)}
+.b-green{background:var(--green);color:#fff}
+.b-blue{background:var(--dblue);color:#fff}
+.b-line{border-color:currentColor;background:transparent}
+.b-wa{background:#1c8f4a;color:#fff}
+.sm{min-height:40px;padding:6px 16px;font-size:.88rem}
+/* image placeholder */
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:100%;min-height:120px;padding:14px;text-align:center;background:linear-gradient(135deg,var(--cream),var(--sgreen) 55%,var(--sblue));color:var(--choc);font-size:.8rem;border:1px dashed var(--gold)}
+.ph b{font-family:var(--serif);font-size:1rem}
+.ph code{background:rgba(255,255,255,.7);padding:1px 8px;border-radius:6px;word-break:break-all}
+/* announce + header */
+.announce{background:var(--dgreen);color:#fff;font-size:.85rem;text-align:center;padding:8px 12px}
+.announce a{color:var(--syellow);font-weight:700}
+header{position:sticky;top:0;z-index:50;background:rgba(255,253,247,.96);backdrop-filter:blur(8px);transition:box-shadow .3s,padding .3s}
+header.scrolled{box-shadow:0 6px 22px rgba(33,23,18,.14)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;transition:padding .3s}
+header.scrolled .nav{padding:4px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1rem var(--serif);color:var(--cocoa);min-width:0}
+.brand .logo{width:48px;height:48px;border-radius:12px;overflow:hidden;flex:none;background:var(--cream)}
+.brand .logo img{width:100%;height:100%;object-fit:contain}
+.brand .logo .ph{min-height:0;font-size:.5rem;padding:2px;border:0}
+.brand span{line-height:1.15}
+.menu{display:flex;align-items:center;gap:4px;list-style:none}
+.menu a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.9rem}
+.menu a:hover{background:var(--cream)}
+.burger{display:none;width:46px;height:46px;border:0;border-radius:12px;background:var(--cream);cursor:pointer;position:relative}
+.burger i{position:absolute;left:12px;right:12px;height:3px;border-radius:3px;background:var(--cocoa);transition:.3s}
+.burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:22px}.burger i:nth-child(3){top:29px}
+.burger.open i:nth-child(1){top:22px;transform:rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){top:22px;transform:rotate(-45deg)}
+@media(max-width:1020px){
 .burger{display:block}
-nav.main{position:fixed;top:var(--hh);left:0;right:0;background:var(--dark);max-height:0;overflow:hidden;visibility:hidden;transition:max-height .4s,visibility .4s;border-bottom:1px solid var(--gold)}
-nav.main.open{max-height:calc(100vh - var(--hh));visibility:visible;overflow:auto}
-nav.main ul{flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.25rem 1.4rem}
-nav.main a.nl{display:block;padding:.95rem 0;border-bottom:1px solid rgba(198,154,82,.2);font-size:1rem}
-.split,.cg,.mp{grid-template-columns:1fr}.fgd{grid-template-columns:1fr 1fr}.mc{display:grid}.hide-m{display:none}}
-@media(max-width:560px){.fg{grid-template-columns:1fr}.fgd{grid-template-columns:1fr}.bn{font-size:.9rem;letter-spacing:.08em}.acts .btn{flex:1 1 100%}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--ivory);padding:10px 4%;box-shadow:0 14px 24px rgba(33,23,18,.15);max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .35s,opacity .3s,visibility .3s}
+.menu.open{max-height:80vh;opacity:1;visibility:visible;overflow:auto}
+.menu a{padding:13px 12px}
+.nav .btn.order{display:none}
+}
+/* hero */
+.hero{position:relative;padding:48px 0 84px;background:linear-gradient(160deg,var(--cream) 0%,var(--syellow) 45%,var(--sgreen) 100%);overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;z-index:0}
+.hero:before{width:380px;height:380px;right:-120px;top:-100px;background:var(--sblue);opacity:.7}
+.hero:after{width:260px;height:260px;left:-90px;bottom:-90px;background:var(--gold);opacity:.25}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(2.1rem,6.4vw,4rem);color:var(--dgreen)}
+.hero p{margin:16px 0 24px;font-size:1.08rem;max-width:520px}
+.hero .logo-big{width:92px;height:92px;border-radius:20px;overflow:hidden;margin-bottom:16px;background:#fff;box-shadow:0 8px 20px rgba(33,23,18,.15)}
+.hero .logo-big img{width:100%;height:100%;object-fit:contain}
+.hero .logo-big .ph{min-height:0;font-size:.55rem;border:0}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.hero-img{aspect-ratio:4/5;border-radius:200px 200px 28px 28px;overflow:hidden;border:8px solid #fff;box-shadow:0 24px 50px rgba(33,23,18,.25);animation:float 6s ease-in-out infinite}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+@keyframes float{50%{transform:translateY(-10px)}}
+.enter>*{opacity:0;transform:translateY(22px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.enter>*:nth-child(2){animation-delay:.12s}.enter>*:nth-child(3){animation-delay:.24s}.enter>*:nth-child(4){animation-delay:.36s}.enter>*:nth-child(5){animation-delay:.48s}
+@keyframes rise{to{opacity:1;transform:none}}
+.scroll-ind{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;width:26px;height:42px;border:2px solid var(--dgreen);border-radius:14px}
+.scroll-ind:after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--dgreen);animation:dot 1.6s infinite}
+@keyframes dot{60%{transform:translateY(14px);opacity:0}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-img{max-width:340px;margin:auto;order:-1}.scroll-ind{display:none}.hero{padding-bottom:56px}}
+/* cards */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.div-card{padding:30px;border-radius:24px}
+.div-card h3{font-size:1.5rem;margin-bottom:8px;color:inherit}
+.dc-bakery{background:var(--cream);border:2px solid var(--gold)}
+.dc-corp{background:var(--sblue);border:2px solid var(--sky)}
+.dc-corp h3{color:var(--dblue)}
+.div-card ul{margin:12px 0 18px 20px}
+.shop{background:var(--dark);color:#fff}
+.shop h2,.shop .sec-head p{color:#fff}
+.shop figure{border-radius:20px;overflow:hidden;background:#2f2119}
+.shop .imgbox{aspect-ratio:4/3}
+.imgbox img{width:100%;height:100%;object-fit:cover}
+.shop figcaption{padding:12px 16px;font-size:.92rem;color:var(--syellow)}
+.about,.why{background:var(--white)}
+.why .card{background:var(--sgreen);border-radius:20px;padding:24px}
+.why .card:nth-child(2){background:var(--syellow)}.why .card:nth-child(3){background:var(--sblue)}.why .card:nth-child(4){background:var(--cream)}
+.why h3{font-size:1.15rem;margin-bottom:6px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.pill{min-height:42px;padding:8px 18px;border-radius:999px;border:2px solid var(--choc);background:transparent;color:var(--cocoa);font:700 .88rem var(--sans);cursor:pointer;transition:.2s}
+.pill:hover{transform:translateY(-2px)}
+.pill[aria-pressed=true]{background:var(--cocoa);color:#fff;border-color:var(--cocoa)}
+#corp .pill{border-color:var(--dblue);color:var(--dblue)}
+#corp .pill[aria-pressed=true]{background:var(--dblue);color:#fff}
+.bakery{background:var(--cream)}
+.corp{background:var(--sblue)}
+.corp h2{color:var(--dblue)}
+.pgrid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.pcard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(33,23,18,.09);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;animation:pop .4s both}
+.pcard:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(33,23,18,.16)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.pcard .imgbox{aspect-ratio:4/3;background:var(--cream)}
+.pbody{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.badge{align-self:flex-start;font-size:.75rem;font-weight:700;padding:3px 12px;border-radius:999px;background:var(--syellow);color:var(--cocoa)}
+.badge.corp-b{background:#cfe3f6;color:var(--dblue)}
+.pbody h3{font-size:1.1rem}
+.pbody p{font-size:.9rem;flex:1}
+.price{font-weight:700;font-size:.85rem;color:var(--dgreen)}
+.pact{display:flex;gap:8px;flex-wrap:wrap}
+.empty{padding:30px;text-align:center;background:#fff;border-radius:16px;grid-column:1/-1}
+.note{font-size:.8rem;color:var(--choc);margin-top:20px}
+/* leaders */
+.lead{background:linear-gradient(180deg,var(--ivory),var(--syellow))}
+.lead h2{text-align:center}
+.lead .sec-head{text-align:center;margin-inline:auto}
+.lcard{background:#fff;border-radius:24px;padding:22px;text-align:center;box-shadow:0 8px 24px rgba(33,23,18,.1);transition:transform .3s,box-shadow .3s;border-top:6px solid var(--gold)}
+.lcard:nth-child(2){border-color:var(--green)}.lcard:nth-child(3){border-color:var(--sky)}
+.lcard:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 18px 34px rgba(33,23,18,.18)}
+.lcard .imgbox{width:170px;height:170px;border-radius:50%;overflow:hidden;margin:0 auto 14px;border:5px solid var(--cream)}
+.lcard .ph{min-height:0;font-size:.65rem}
+.lcard .role{display:inline-block;margin-top:6px;font-size:.82rem;font-weight:700;padding:4px 14px;border-radius:999px;background:var(--sgreen);color:var(--dgreen)}
+/* brands */
+.brands{background:var(--white)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.bchip{display:flex;align-items:center;justify-content:center;min-height:70px;border-radius:16px;font:700 1.05rem var(--serif);text-align:center;padding:10px;background:var(--cream);border:1px solid #ead9bd}
+.bchip:nth-child(3n+2){background:var(--sgreen);border-color:#c5e0cc}.bchip:nth-child(3n){background:var(--sblue);border-color:#c4dcf2}
+/* gallery */
+.gallery{background:var(--ivory)}
+.ggrid{columns:3 220px;column-gap:14px}
+.gitem{break-inside:avoid;margin-bottom:14px;border-radius:16px;overflow:hidden;position:relative;background:var(--cream);border:0;padding:0;display:block;width:100%;cursor:zoom-in;animation:pop .4s both}
+.gitem .imgbox{aspect-ratio:var(--r,4/3)}
+.gitem:nth-child(3n+1){--r:4/5}.gitem:nth-child(3n+2){--r:1/1}
+.gitem span.cap{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;background:linear-gradient(transparent,rgba(33,23,18,.75));color:#fff;font-size:.8rem;text-align:left}
+.gitem:hover img{transform:scale(1.06)}
+.gitem img{transition:transform .5s}
+/* form */
+.booking{background:linear-gradient(160deg,var(--sgreen),var(--sblue))}
+.formwrap{background:#fff;border-radius:26px;padding:clamp(18px,4vw,36px);box-shadow:0 16px 40px rgba(33,23,18,.13);max-width:820px;margin:auto}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:5px}
+.f.full{grid-column:1/-1}
+label{font-weight:700;font-size:.9rem}
+input,select,textarea{font:inherit;min-height:48px;padding:10px 14px;border:2px solid #d9cbb5;border-radius:12px;background:var(--ivory);width:100%;color:var(--cocoa)}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+.err{color:#b3261e;font-size:.8rem;min-height:1em}
+.invalid{border-color:#b3261e}
+.fnote{font-size:.8rem;color:var(--choc)}
+#fmsg{padding:12px 16px;border-radius:12px;background:var(--sgreen);color:var(--dgreen);font-weight:700}
+@media(max-width:620px){form{grid-template-columns:1fr}}
+.contact{background:var(--dgreen);color:#fff}
+.contact h2{color:#fff}
+.bigphone{font:700 clamp(1.8rem,6vw,3rem) var(--serif);color:var(--syellow);display:block;margin:6px 0 18px;text-decoration:none}
+.cta-band{background:var(--gold);text-align:center;padding:54px 0}
+.cta-band h2{color:var(--dark);margin-bottom:16px}
+footer{background:var(--dark);color:#d9c9bb;padding:54px 0 24px}
+footer h3{color:#fff;font-size:1.05rem;margin-bottom:10px}
+footer ul{list-style:none}
+footer li{margin:5px 0}
+footer a{text-decoration:none}
+footer a:hover{color:var(--syellow);text-decoration:underline}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+.fgrid .brand{color:#fff}
+.credit{margin-top:34px;padding-top:16px;border-top:1px solid #4a372c;font-size:.82rem;text-align:center}
+/* floating */
+.fab{position:fixed;right:16px;bottom:80px;z-index:60;width:56px;height:56px;border-radius:50%;background:#1c8f4a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(28,143,74,.6),0 8px 20px rgba(0,0,0,.3)}70%{box-shadow:0 0 0 16px rgba(28,143,74,0),0 8px 20px rgba(0,0,0,.3)}100%{box-shadow:0 0 0 0 rgba(28,143,74,0),0 8px 20px rgba(0,0,0,.3)}}
+#top{position:fixed;left:16px;bottom:80px;z-index:60;width:46px;height:46px;border-radius:50%;border:0;background:var(--cocoa);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;visibility:hidden;transition:.3s}
+#top.show{opacity:1;visibility:visible}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;gap:8px;padding:8px 10px;background:var(--ivory);box-shadow:0 -6px 18px rgba(33,23,18,.15)}
+.sticky .btn{flex:1}
+@media(min-width:900px){.sticky{display:none}body{padding-bottom:0}.fab,#top{bottom:24px}}
+/* modal + lightbox */
+.ov{position:fixed;inset:0;z-index:100;background:rgba(33,23,18,.82);display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.ov.open{opacity:1;visibility:visible}
+.modal{background:#fff;border-radius:24px;width:min(860px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;transform:translateY(24px) scale(.97);transition:transform .3s;position:relative}
+.ov.open .modal{transform:none}
+.modal .imgbox{min-height:280px;height:100%;background:var(--cream)}
+.mbody{padding:28px 24px;display:flex;flex-direction:column;gap:12px}
+.mthumbs{display:flex;gap:8px}
+.mthumbs button{width:56px;height:56px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:var(--cream)}
+.mthumbs button[aria-current=true]{border-color:var(--gold)}
+.mthumbs img{width:100%;height:100%;object-fit:cover}
+.x{position:absolute;right:10px;top:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:var(--cocoa);color:#fff;font-size:1.3rem;cursor:pointer}
+@media(max-width:700px){.modal{grid-template-columns:1fr}.modal .imgbox{min-height:0;aspect-ratio:4/3;height:auto}}
+.lb{flex-direction:column;gap:12px}
+.lb .stage{max-width:min(960px,96vw);max-height:76vh;display:flex}
+.lb .stage img{max-height:76vh;object-fit:contain;border-radius:12px}
+.lb .stage .ph{min-width:260px;min-height:260px;border-radius:12px}
+.lb .nav2{display:flex;gap:10px;align-items:center;color:#fff}
+.lb .nav2 button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:1.3rem;cursor:pointer}
+.lb .x{position:fixed}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.enter>*{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top" id="top"><div class="wrap hin">
-<a class="brand" href="#home" aria-label="Tiwari Bakes &amp; Corp home"><span class="logo"><img src="assets/images/logo.png" alt="" data-ph="T"></span><span class="bn">TIWARI BAKES &amp; CORP</span></a>
-<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-<nav class="main" id="nav" aria-label="Primary"><ul id="navList"></ul></nav>
-</div></header>
-
-<main id="main">
-<section class="hero" id="home" aria-labelledby="h1">
-<img src="assets/images/hero-bakery.jpg" alt="Freshly baked goods at Tiwari Bakery" data-hero>
-<span class="deco" aria-hidden="true">T</span>
-<div class="wrap hc">
-<p class="kick">TIWARI BAKES &amp; CORP</p>
-<h1 id="h1">Crafted With Passion. Served With Excellence.</h1>
-<p class="lead">Discover the world of Tiwari Bakery and Tiwari Corp — where delightful bakery creations meet refreshing beverages.</p>
-<div class="acts"><a class="btn" href="#bakery">Explore Bakery</a><a class="btn o" href="#corp">Explore Tiwari Corp</a><a class="btn o" href="#contact">Contact Now</a></div>
+<div class="announce">Cakes, pastries, snacks &amp; beverages — enquire on WhatsApp or call <a href="tel:+919956002696">9956002696</a></div>
+<header id="hdr">
+<div class="wrap nav">
+<a class="brand" href="#home" aria-label="Tiwari Bakes &amp; Corp home"><span class="logo"><img src="assets/images/logo.png" width="48" height="48" alt="Tiwari Bakes &amp; Corp logo" data-ph="logo.png"></span><span>TIWARI BAKES<br>&amp; CORP</span></a>
+<ul class="menu" id="menu">
+<li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#bakery">Tiwari Bakery</a></li><li><a href="#corp">Tiwari Corp</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#leadership">Leadership</a></li><li><a href="#brands">Brands &amp; Partners</a></li><li><a href="#contact">Contact</a></li>
+</ul>
+<a class="btn b-gold sm order" href="#booking">Order Now</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div>
-<a class="scroll" href="#about" aria-label="Scroll down"></a>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="wrap">
+<div class="enter">
+<div class="logo-big"><img src="assets/images/logo.png" width="92" height="92" alt="Tiwari Bakes &amp; Corp logo" data-ph="logo.png"></div>
+<h1>Crafted With Passion. Served With Excellence.</h1>
+<p>Discover the world of Tiwari Bakery and Tiwari Corp — bringing delightful bakery creations and refreshing beverages together.</p>
+<div class="cta-row"><a class="btn b-green" href="#bakery">Explore Bakery</a><a class="btn b-blue" href="#corp">Explore Tiwari Corp</a><a class="btn b-gold" href="#contact">Contact Now</a></div>
+</div>
+<div class="hero-img"><img id="heroimg" src="assets/images/hero-bakery.png" width="640" height="800" alt="Freshly baked cake — illustrative image" data-alt-src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=70" data-ph="hero-bakery.png"></div>
+</div>
+<div class="scroll-ind" aria-hidden="true"></div>
 </section>
 
-<section class="sec" id="about" aria-labelledby="t-about"><div class="wrap">
-<div class="head rv"><h2 id="t-about">More Than a Bakery. A Complete Experience.</h2><p>TIWARI BAKES &amp; CORP brings quality, taste, freshness and customer satisfaction together across two divisions.</p></div>
-<div class="split">
-<article class="div rv"><div class="m"><img src="assets/images/about/tiwari-bakery.jpg" alt="Tiwari Bakery cakes and pastries" loading="lazy" data-ph="Tiwari Bakery"></div><div class="b"><h3>Tiwari Bakery</h3><p>Cakes, pastries, snacks, gift hampers, and bakery specials.</p><a class="btn d" href="#bakery">Explore Bakery</a></div></article>
-<article class="div c rv"><div class="m"><img src="assets/images/about/tiwari-corp.jpg" alt="Tiwari Corp beverages and dairy" loading="lazy" data-ph="Tiwari Corp"></div><div class="b"><h3>Tiwari Corp</h3><p>Soft drinks, cold drinks, milk, dairy products, and beverages.</p><a class="btn" href="#corp">Explore Tiwari Corp</a></div></article>
-</div></div></section>
-
-<section class="sec cr" id="bakery" aria-labelledby="t-bk"><div class="wrap">
-<div class="head rv"><h2 id="t-bk">The Art of Baking</h2><p>Explore delightful cakes, pastries, bakery specials, snacks, and thoughtfully arranged gift hampers.</p></div>
-<div class="flt" id="bkF" role="group" aria-label="Filter bakery products"></div>
-<div class="grid" id="bkG" aria-live="polite"></div>
-</div></section>
-
-<section class="sec dk" id="corp" aria-labelledby="t-cp"><div class="wrap">
-<div class="head rv"><h2 id="t-cp">Refreshing Choices. Everyday Essentials.</h2><p>Explore the beverage and dairy product division of Tiwari Corp.</p></div>
-<div class="flt" id="cpF" role="group" aria-label="Filter Tiwari Corp products"></div>
-<div class="grid" id="cpG" aria-live="polite"></div>
-<p class="note">Product availability and brands are confirmed on enquiry. Tiwari Corp does not claim official distributor status for any brand shown on this site.</p>
-</div></section>
-
-<section class="sec" id="gallery" aria-labelledby="t-gl"><div class="wrap">
-<div class="head rv"><h2 id="t-gl">Gallery</h2><p>Bakery creations, beverages and moments from our business.</p></div>
-<div class="flt" id="glF" role="group" aria-label="Filter gallery"></div>
-<div class="gg" id="glG"></div>
-</div></section>
-
-<section class="sec cr" id="leadership" aria-labelledby="t-ld"><div class="wrap">
-<div class="head rv"><h2 id="t-ld">☆☆☆ LEADERSHIP ☆☆☆</h2></div>
-<div class="lg">
-<article class="ld rv"><div class="m"><img src="assets/images/leadership/owner-abhay-tiwari.png" alt="Abhay Tiwari, Owner and Founder" loading="lazy" data-ph="Upload Abhay Tiwari's Shop/Profile Photo"></div><h3>Abhay Tiwari</h3><p>Owner &amp; Founder</p></article>
-<article class="ld rv"><div class="m"><img src="assets/images/leadership/ceo-shashank-mishra.png" alt="Shashank Mishra, Chief Executive Officer" loading="lazy" data-ph="Upload Chandan Bhai's Edited Photo"></div><h3>Shashank Mishra (Chandan)</h3><p>Chief Executive Officer (CEO)</p></article>
-<article class="ld rv"><div class="m"><img src="assets/images/leadership/advisor-sudhanshu-shukla.png" alt="Sudhanshu Shukla, Digital Marketing Advisor" loading="lazy" data-ph="Upload Sudhanshu Shukla's Photo"></div><h3>Sudhanshu Shukla (Saksham)</h3><p>Digital Marketing Advisor</p></article>
-</div></div></section>
-
-<section class="sec" id="brands" aria-labelledby="t-br"><div class="wrap">
-<div class="head rv"><h2 id="t-br">Our Brands &amp; Partners</h2><p>Brands featured in our beverage and dairy range.</p></div>
-<ul class="bg rv" id="brG"></ul>
-<p class="note">Brand names belong to their respective owners and are listed for product reference only. They do not imply an official partnership.</p>
-</div></section>
-
-<section class="sec dk" id="booking" aria-labelledby="t-bo"><div class="wrap">
-<div class="head rv"><h2 id="t-bo">Let's Make Your Celebration Special.</h2><p>Share your requirement and we will take it forward on WhatsApp.</p></div>
-<form class="fc rv" id="bf" novalidate>
-<div class="fg">
-<div><label for="fn">Customer Name *</label><input id="fn" autocomplete="name" required><span class="err"></span></div>
-<div><label for="fm">Mobile Number *</label><input id="fm" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required><span class="err"></span></div>
-<div><label for="fd">Business Division *</label><select id="fd" required><option value="">Select division</option><option>Tiwari Bakery</option><option>Tiwari Corp</option></select><span class="err"></span></div>
-<div><label for="fc">Product Category *</label><select id="fc" required disabled><option value="">Select a division first</option></select><span class="err"></span></div>
-<div><label for="fp">Product Name</label><input id="fp" placeholder="e.g. Chocolate Cake"></div>
-<div><label for="fdt">Required Date *</label><input id="fdt" type="date" required><span class="err"></span></div>
-<div><label for="fq">Quantity *</label><input id="fq" placeholder="e.g. 1 kg, 2 boxes" required><span class="err"></span></div>
-<div class="fw"><label for="fs">Special Instructions</label><textarea id="fs" rows="3" placeholder="Flavour, message on cake, delivery time…"></textarea></div>
+<section class="about" id="about">
+<div class="wrap">
+<div class="sec-head rv"><h2>More Than a Bakery. A Complete Experience.</h2><p>Two divisions, one family business: freshly baked creations from Tiwari Bakery and everyday beverage and dairy choices from Tiwari Corp.</p></div>
+<div class="grid g2">
+<article class="div-card dc-bakery rv"><h3>TIWARI BAKERY</h3><p>Our primary brand, for celebrations and everyday treats.</p><ul><li>Cakes and customized cakes</li><li>Pastries, patties and puffs</li><li>Gift hampers</li></ul><a class="btn b-green sm" href="#bakery">See bakery range</a></article>
+<article class="div-card dc-corp rv"><h3>TIWARI CORP</h3><p>Refreshing beverages and dairy essentials.</p><ul><li>Soft drinks and cold drinks</li><li>Milk and milk products</li><li>Dairy and other beverages</li></ul><a class="btn b-blue sm" href="#corp">See Tiwari Corp range</a></article>
 </div>
-<button class="btn w" type="submit" id="fsub">Send Enquiry on WhatsApp</button>
-<p id="st" role="status" aria-live="polite"></p>
-<p class="note">Your enquiry will be shared through WhatsApp. Final confirmation is subject to availability.</p>
-</form></div></section>
+</div>
+</section>
 
-<section class="sec dk" id="contact" aria-labelledby="t-ct" style="padding-top:0"><div class="wrap cg">
-<div class="rv"><h2 id="t-ct">Contact Us</h2><a class="ph-no" href="tel:+919005806464">9005806464</a>
-<div class="acts"><a class="btn" href="tel:+919005806464">Call Now</a><a class="btn o" href="https://wa.me/919005806464" target="_blank" rel="noopener">WhatsApp Inquiry</a><a class="btn o" href="#booking">Send Enquiry</a></div></div>
-<div class="cb rv"><h3>Business enquiries</h3><p>Custom cakes, celebration hampers, bakery snacks, and beverage or dairy requirements. Call or message us and we will get back to you.</p></div>
-</div></section>
+<section class="shop" id="shop">
+<div class="wrap">
+<div class="sec-head rv"><h2>Our Shop</h2><p>Photographs of the Tiwari Bakery shop.</p></div>
+<div class="grid g2">
+<figure class="rv"><div class="imgbox" style="aspect-ratio:4/3"><img src="assets/images/shop1.png" width="800" height="600" loading="lazy" alt="Tiwari Bakery shop front" data-ph="shop1.png"></div><figcaption>Tiwari Bakery — shop view 1</figcaption></figure>
+<figure class="rv"><div class="imgbox" style="aspect-ratio:4/3"><img src="assets/images/shop2.png" width="800" height="600" loading="lazy" alt="Tiwari Bakery shop interior" data-ph="shop2.png"></div><figcaption>Tiwari Bakery — shop view 2</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="why" id="why">
+<div class="wrap">
+<div class="sec-head rv"><h2>Why Choose Us</h2></div>
+<div class="grid g3">
+<div class="card rv"><h3>Made for occasions</h3><p>Birthday, celebration and customized cakes made around your requirement.</p></div>
+<div class="card rv"><h3>Bakery and beverages</h3><p>Bakery items and beverage and dairy choices under one name.</p></div>
+<div class="card rv"><h3>Simple enquiry</h3><p>Send your requirement on WhatsApp in a minute and talk to us directly.</p></div>
+<div class="card rv"><h3>Honest information</h3><p>We confirm availability and price with you personally, so there are no surprises.</p></div>
+</div>
+</div>
+</section>
+
+<section class="bakery" id="bakery">
+<div class="wrap">
+<div class="sec-head rv"><h2>The Art of Baking</h2><p>Browse by category. Prices and availability are confirmed on enquiry.</p></div>
+<div class="pills" id="bpills" role="group" aria-label="Bakery categories"></div>
+<div class="pgrid" id="bgrid" aria-live="polite"></div>
+<p class="note">Photographs are general stock images shown as illustrative product inspiration, not actual Tiwari Bakery products.</p>
+</div>
+</section>
+
+<section class="corp" id="corp">
+<div class="wrap">
+<div class="sec-head rv"><h2>Refreshing Choices. Everyday Essentials.</h2><p>Beverages and dairy under Tiwari Corp. Availability is confirmed on enquiry.</p></div>
+<div class="pills" id="cpills" role="group" aria-label="Tiwari Corp categories"></div>
+<div class="pgrid" id="cgrid" aria-live="polite"></div>
+<p class="note">Images are illustrative stock photographs. No dealership or distributorship is implied.</p>
+</div>
+</section>
+
+<section class="lead" id="leadership">
+<div class="wrap">
+<div class="sec-head rv"><h2>☆☆☆ LEADERSHIP ☆☆☆</h2></div>
+<div class="grid g3">
+<article class="lcard rv"><div class="imgbox"><img src="assets/images/abhay-tiwari.png" width="170" height="170" loading="lazy" alt="Portrait of Abhay Tiwari, Owner and Founder" data-ph="abhay-tiwari.png"></div><h3>Abhay Tiwari</h3><span class="role">Owner &amp; Founder</span></article>
+<article class="lcard rv"><div class="imgbox"><img src="assets/images/shashank-mishra.png" width="170" height="170" loading="lazy" alt="Portrait of Shashank Mishra, Chief Executive Officer" data-ph="shashank-mishra.png"></div><h3>Shashank Mishra (Chandan)</h3><span class="role">Chief Executive Officer</span></article>
+<article class="lcard rv"><div class="imgbox"><img src="assets/images/sudhanshu-shukla.png" width="170" height="170" loading="lazy" alt="Portrait of Sudhanshu Shukla, Digital Marketing Advisor" data-ph="sudhanshu-shukla.png"></div><h3>Sudhanshu Shukla (Saksham)</h3><span class="role">Digital Marketing Advisor</span></article>
+</div>
+</div>
+</section>
+
+<section class="brands" id="brands">
+<div class="wrap">
+<div class="sec-head rv"><h2>Our Brands &amp; Partners</h2><p>Brand names we deal in or showcase. Listing does not imply an official partnership.</p></div>
+<div class="bgrid" id="bgridbrands"></div>
+</div>
+</section>
+
+<section class="gallery" id="gallery">
+<div class="wrap">
+<div class="sec-head rv"><h2>Visual Gallery</h2><p>Stock photographs for inspiration, plus real photographs of our shop.</p></div>
+<div class="pills" id="gpills" role="group" aria-label="Gallery categories"></div>
+<div class="ggrid" id="ggrid"></div>
+</div>
+</section>
+
+<section class="booking" id="booking">
+<div class="wrap">
+<div class="sec-head rv" style="margin-inline:auto;text-align:center"><h2>Let's Make Your Celebration Special.</h2><p>This is an enquiry, not a confirmed booking. We reply on WhatsApp to confirm details, availability and price.</p></div>
+<div class="formwrap">
+<form id="form" novalidate>
+<div class="f"><label for="name">Customer name *</label><input id="name" autocomplete="name" maxlength="60" required><span class="err" id="e-name"></span></div>
+<div class="f"><label for="mobile">Mobile number *</label><input id="mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit number" required><span class="err" id="e-mobile"></span></div>
+<div class="f"><label for="division">Business division *</label><select id="division" required><option value="">Select division</option><option>Tiwari Bakery</option><option>Tiwari Corp</option></select><span class="err" id="e-division"></span></div>
+<div class="f"><label for="category">Product category *</label><select id="category" required disabled><option value="">Select division first</option></select><span class="err" id="e-category"></span></div>
+<div class="f"><label for="pname">Product name *</label><input id="pname" maxlength="80" placeholder="e.g. Chocolate cake, 1 kg" required><span class="err" id="e-pname"></span></div>
+<div class="f"><label for="date">Required date *</label><input id="date" type="date" required><span class="err" id="e-date"></span></div>
+<div class="f"><label for="qty">Quantity *</label><input id="qty" type="number" min="1" max="999" value="1" required><span class="err" id="e-qty"></span></div>
+<div class="f full"><label for="notes">Special instructions</label><textarea id="notes" maxlength="400" placeholder="Message on cake, flavour, delivery or pickup, etc."></textarea></div>
+<div class="f full"><button class="btn b-wa" type="submit">Send enquiry on WhatsApp</button><p class="fnote">Privacy: your details are shared with us only through WhatsApp when you send the message. We do not store them on this website. Please never share card details, passwords or OTPs.</p><div id="fmsg" role="status" hidden></div></div>
+</form>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="wrap">
+<div class="sec-head"><h2>Contact Tiwari Bakes &amp; Corp</h2></div>
+<a class="bigphone" href="tel:+919956002696">9956002696</a>
+<div class="cta-row"><a class="btn b-gold" href="tel:+919956002696">Call Now</a><a class="btn b-wa" href="https://wa.me/919956002696" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="btn b-line" href="#booking">Send an enquiry</a></div>
+<p style="margin-top:18px">For bulk, event or business enquiries, call or message us and share your requirement.</p>
+</div>
+</section>
+
+<div class="cta-band"><div class="wrap"><h2>Planning a celebration or an order?</h2><a class="btn b-green" href="#booking">Start your enquiry</a></div></div>
 </main>
 
-<footer><div class="wrap">
-<div class="fgd">
-<div><a class="brand" href="#home"><span class="logo">T</span><span class="bn">TIWARI BAKES &amp; CORP</span></a><p>A modern bakery and food &amp; beverage business built on quality, taste, freshness and customer satisfaction.</p></div>
-<div><h4>Quick Links</h4><ul id="fq1"></ul></div>
-<div><h4>Bakery &amp; Corp</h4><ul><li><a href="#bakery">Cakes &amp; Pastries</a></li><li><a href="#bakery">Snacks &amp; Hampers</a></li><li><a href="#corp">Soft &amp; Cold Drinks</a></li><li><a href="#corp">Milk &amp; Dairy</a></li></ul></div>
-<div><h4>Contact</h4><ul><li><a href="tel:+919005806464">9005806464</a></li><li><a href="https://wa.me/919005806464" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+<footer>
+<div class="wrap">
+<div class="fgrid">
+<div><a class="brand" href="#home"><span class="logo"><img src="assets/images/logo.png" width="48" height="48" loading="lazy" alt="Tiwari Bakes &amp; Corp logo" data-ph="logo.png"></span><span>TIWARI BAKES<br>&amp; CORP</span></a><p style="margin-top:12px">Primary brand: TIWARI BAKERY</p></div>
+<div><h3>Bakery</h3><ul><li><a href="#bakery" data-go="Cakes">Cakes</a></li><li><a href="#bakery" data-go="Pastries">Pastries</a></li><li><a href="#bakery" data-go="Snacks">Snacks</a></li><li><a href="#bakery" data-go="Gift Hampers">Gift Hampers</a></li></ul></div>
+<div><h3>Tiwari Corp</h3><ul><li><a href="#corp" data-go="Soft Drinks">Soft Drinks</a></li><li><a href="#corp" data-go="Milk">Milk</a></li><li><a href="#corp" data-go="Dairy Products">Dairy Products</a></li></ul></div>
+<div><h3>Navigate</h3><ul><li><a href="#about">About</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#leadership">Leadership</a></li><li><a href="#booking">Enquiry</a></li></ul></div>
+<div><h3>Contact</h3><ul><li><a href="tel:+919956002696">9956002696</a></li><li><a href="https://wa.me/919956002696" target="_blank" rel="noopener noreferrer">WhatsApp us</a></li></ul></div>
 </div>
-<div class="fb2"><span>© <span id="yr">2026</span> TIWARI BAKES &amp; CORP. All rights reserved.</span><i>Website Crafted by Shrishant</i></div>
-</div></footer>
+<p class="credit">© Tiwari Bakes &amp; Corp. Website Crafted by Shrishant</p>
+</div>
+</footer>
 
-<a class="wa" href="https://wa.me/919005806464" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9c1.8 1 3.800 1.500 5.600 1.500 6.900 0 12.600-5.600 12.600-12.500S22.900 3 16 3zm0 22.900c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.400 1.100 1.200-4.300-.3-.4a10 10 0 0 1-1.500-5.300C5.600 9.900 10.300 5.300 16 5.300s10.400 4.600 10.400 10.300S21.700 25.900 16 25.900zm5.700-7.600c-.3-.2-1.800-.9-2.100-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.400 8.400 0 0 1-4.200-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.400 1 2.800 1.200 3 2 3.100 4.900 4.300c1.800.8 2.500.8 3.400.7.500-.1 1.800-.7 2-1.400s.2-1.300.2-1.400-.3-.2-.6-.4z"/></svg></a>
-<button class="up" id="up" aria-label="Back to top" hidden>↑</button>
-<div class="mc"><a href="tel:+919005806464">Call</a><a href="https://wa.me/919005806464" target="_blank" rel="noopener">WhatsApp</a><a href="#booking">Order Now</a></div>
+<a class="fab" href="https://wa.me/919956002696" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">Chat</a>
+<button id="top" aria-label="Back to top">↑</button>
+<div class="sticky"><a class="btn b-green sm" href="tel:+919956002696">Call Now</a><a class="btn b-wa sm" href="https://wa.me/919956002696" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="btn b-gold sm" href="#booking">Order</a></div>
 
-<div class="ov" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmT" hidden>
-<div class="mp"><button class="x" data-x aria-label="Close product details">×</button><div class="m" id="pmI"></div>
-<div class="b"><span class="chip" id="pmC"></span><h3 id="pmT"></h3><p id="pmD"></p><p class="pr">Enquire for Price</p><a class="btn" id="pmA" target="_blank" rel="noopener" href="#">Enquire on WhatsApp</a></div></div></div>
-
-<div class="ov lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
-<button class="x" data-x aria-label="Close viewer">×</button><button class="nv pv" id="lp" aria-label="Previous image">‹</button>
-<figure><img id="lI" src="" alt=""><figcaption id="lC"></figcaption></figure><button class="nv nx" id="ln" aria-label="Next image">›</button></div>
+<div class="ov" id="pov" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+<div class="modal"><button class="x" data-close aria-label="Close details">×</button>
+<div class="imgbox" id="mimg"></div>
+<div class="mbody"><span class="badge" id="mcat"></span><h3 id="mtitle"></h3><p id="mdesc"></p><div class="mthumbs" id="mthumbs"></div><p class="price">Enquire for Price</p><a class="btn b-wa" id="menq" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a></div></div>
+</div>
+<div class="ov lb" id="lov" role="dialog" aria-modal="true" aria-label="Image gallery viewer">
+<button class="x" data-close aria-label="Close gallery viewer">×</button>
+<div class="stage" id="lstage"></div>
+<div class="nav2"><button id="lprev" aria-label="Previous image">‹</button><span id="lcap"></span><button id="lnext" aria-label="Next image">›</button></div>
+</div>
 
 <script>
 (function(){
 'use strict';
-var WA='919005806464',$=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
-function wa(t){return'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
-/* ---------- DATA (edit here to add products / images) ---------- */
-var BK={cakes:'Cakes',pastries:'Pastries',velvet:'Velvet & Specials',snacks:'Snacks',hampers:'Gift Hampers'};
-var CP={'soft-drinks':'Soft Drinks','cold-drinks':'Cold Drinks',milk:'Milk','milk-products':'Milk Products',dairy:'Dairy Products',beverages:'Other Beverages'};
-var BP=[
-['cakes','Birthday Cakes','birthday-cake','Freshly baked cakes to make every birthday memorable.'],
-['cakes','Photo Cakes','photo-cake','Your favourite picture, printed beautifully on a soft cake.'],
-['cakes','Chocolate Cakes','chocolate-cake','Rich, moist chocolate cakes for true chocolate lovers.'],
-['cakes','Cherry Cakes','cherry-cake','Classic cakes finished with sweet, glossy cherries.'],
-['cakes','Customized Cakes','custom-cake','Designed around your theme, message and occasion.'],
-['cakes','Celebration Cakes','celebration-cake','Centrepiece cakes for anniversaries and special days.'],
-['pastries','Chocolate Pastry','chocolate-pastry','Soft sponge layered with smooth chocolate cream.'],
-['pastries','Pineapple Pastry','pineapple-pastry','Light, fruity pastry with fresh pineapple flavour.'],
-['pastries','Cream Pastry','cream-pastry','Fluffy sponge with silky whipped cream.'],
-['pastries','Other Pastries','pastry','More pastry flavours, available on request.'],
-['velvet','Red Velvet Cakes','red-velvet','Velvety red sponge with creamy frosting.'],
-['velvet','Special Cakes','special-cake','Bakery specials prepared for select occasions.'],
-['velvet','Signature Creations','signature','Our own signature bakery creations.'],
-['snacks','Patties','patties','Warm, flaky patties with savoury fillings.'],
-['snacks','Puffs','puffs','Crisp, buttery puffs, ideal with tea.'],
-['snacks','Bakery Snacks','bakery-snacks','Everyday bakery snacks for quick bites.'],
-['snacks','Other Snacks','other-snacks','More snacks available on request.'],
-['hampers','Celebration Hampers','celebration-hamper','Thoughtfully arranged hampers for celebrations.'],
-['hampers','Gift Hampers','gift-hamper','Bakery gift hampers for family and friends.'],
-['hampers','Special Occasion Hampers','occasion-hamper','Custom hampers for festivals and special occasions.']
-].map(function(a){return{c:a[0],n:a[1],i:'assets/images/bakery/'+a[0]+'/'+a[2]+'-01.jpg',d:a[3],l:BK[a[0]],div:'Tiwari Bakery'}});
-var CPD=[
-['soft-drinks','Soft Drinks','soft-drinks','Popular soft drinks in a range of flavours.'],
-['cold-drinks','Cold Drinks','cold-drinks','Chilled cold drinks for every season.'],
-['milk','Milk','milk','Everyday milk for homes and businesses.'],
-['milk-products','Milk Products','milk-products','Milk-based products for daily needs.'],
-['dairy','Dairy Products','dairy','Dairy essentials, available on enquiry.'],
-['beverages','Other Beverages','beverages','Juices and other refreshing beverages.']
-].map(function(a){return{c:a[0],n:a[1],i:'assets/images/corp/'+a[0]+'/'+a[2]+'-01.jpg',d:a[3],l:CP[a[0]],div:'Tiwari Corp'}});
-var GC={cakes:'Cakes',pastries:'Pastries',velvet:'Velvet & Specials',snacks:'Snacks',hampers:'Gift Hampers',beverages:'Beverages',business:'Business Highlights'};
-var GL=[];Object.keys(GC).forEach(function(k){[1,2].forEach(function(n){GL.push({c:k,n:GC[k]+' '+n,i:'assets/images/gallery/'+k+'/'+k+'-0'+n+'.jpg',l:GC[k]})})});
-var BR=['Amul India','Parag','Coca-Cola','Thums Up','Frooti','Sprite','Maaza','Mirinda','Pepsi'];
-var NAV=[['home','Home'],['about','About'],['bakery','Bakery'],['corp','Tiwari Corp'],['gallery','Gallery'],['leadership','Leadership'],['brands','Brands & Partners'],['contact','Contact']];
-/* ---------- helpers ---------- */
-function fb(img){var d=document.createElement('div');d.className='ph';d.textContent=img.dataset.ph||img.alt;if(img.parentNode)img.replaceWith(d)}
-function guard(img){if(!img.dataset.ph)return;img.addEventListener('error',function(){fb(img)},{once:true});if(img.complete&&!img.naturalWidth&&img.currentSrc!==''&&img.dataset.ph)fb(img)}
-function filters(box,map,cb){var h='<button class="fb" aria-pressed="true" data-f="all">All</button>';Object.keys(map).forEach(function(k){h+='<button class="fb" aria-pressed="false" data-f="'+k+'">'+esc(map[k])+'</button>'});box.innerHTML=h;
-box.addEventListener('click',function(e){var b=e.target.closest('.fb');if(!b)return;$$('.fb',box).forEach(function(x){x.setAttribute('aria-pressed',x===b)});cb(b.dataset.f)})}
-/* ---------- nav ---------- */
-$('#navList').innerHTML=NAV.map(function(n){return'<li><a class="nl" href="#'+n[0]+'">'+n[1]+'</a></li>'}).join('')+'<li><a class="btn sm" href="#booking">Order Now</a></li>';
-$('#fq1').innerHTML=NAV.slice(0,6).map(function(n){return'<li><a href="#'+n[0]+'">'+n[1]+'</a></li>'}).join('');
-var burger=$('#burger'),nav=$('#nav');
-function menu(o){nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu')}
-burger.addEventListener('click',function(){menu(!nav.classList.contains('open'))});
-nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
-var hdr=$('#top'),up=$('#up');
-function scr(){var y=window.scrollY;hdr.classList.toggle('s',y>40||nav.classList.contains('open'));up.hidden=y<700}
-window.addEventListener('scroll',scr,{passive:true});scr();
-up.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
-var links=$$('a.nl');
-if('IntersectionObserver'in window){
-var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
-NAV.forEach(function(n){var s=document.getElementById(n[0]);if(s)so.observe(s)});
-var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.12});
-$$('.rv').forEach(function(el){ro.observe(el)})}else{$$('.rv').forEach(function(el){el.classList.add('in')})}
-/* ---------- products ---------- */
-function card(p,idx,list){return'<article class="card" data-c="'+p.c+'"><div class="m"><img src="'+p.i+'" alt="'+esc(p.n)+' – '+esc(p.l)+'" loading="lazy" data-ph="'+esc(p.n)+'"></div><div class="b"><span class="chip">'+esc(p.l)+'</span><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><span class="pr">Enquire for Price</span><div class="a"><button class="btn sm l" data-v="'+idx+'">View Details</button><a class="btn sm" target="_blank" rel="noopener" href="'+wa('Hello Tiwari Bakes & Corp, I would like to enquire about: '+p.n+' ('+p.div+' – '+p.l+').')+'">Enquire on WhatsApp</a></div></div></article>'}
-function grid(el,list){el.innerHTML=list.map(function(p,i){return card(p,i)}).join('');$$('img',el).forEach(guard);el._l=list}
-function setup(fbox,gbox,map,list){var g=$(gbox);filters($(fbox),map,function(f){g.style.opacity=0;setTimeout(function(){grid(g,f==='all'?list:list.filter(function(p){return p.c===f}));g.style.opacity=1},160)});g.style.transition='opacity .16s';$(fbox+' .fb').setAttribute('aria-pressed','true');grid(g,list);
-g.addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(b)openPM(g._l[+b.dataset.v],b)})}
-setup('#bkF','#bkG',BK,BP);setup('#cpF','#cpG',CP,CPD);
-/* ---------- modal / lightbox ---------- */
-var pm=$('#pm'),lb=$('#lb'),last=null,cur=null;
-function lock(o){document.body.style.overflow=o?'hidden':''}
-function openOv(o,t){last=t||document.activeElement;o.hidden=false;lock(true);var c=$('[data-x]',o);if(c)c.focus()}
-function closeOv(o){o.hidden=true;lock(false);if(last&&last.focus)last.focus()}
-function openPM(p,t){$('#pmI').innerHTML='<img src="'+p.i+'" alt="'+esc(p.n)+'" data-ph="'+esc(p.n)+'">';guard($('#pmI img'));$('#pmC').textContent=p.l;$('#pmT').textContent=p.n;$('#pmD').textContent=p.d;$('#pmA').href=wa('Hello Tiwari Bakes & Corp, I would like to enquire about: '+p.n+' ('+p.div+' – '+p.l+').');openOv(pm,t)}
-[pm,lb].forEach(function(o){o.addEventListener('click',function(e){if(e.target===o||e.target.hasAttribute('data-x'))closeOv(o)})});
-function trap(e,o){var f=$$('button,a[href]',o).filter(function(x){return x.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+var PHONE='919956002696';
+var U=function(id){return 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=800&q=70';};
+/* ===== EDIT PRODUCTS HERE: add, edit or remove rows. images: one or more URLs ===== */
+var PRODUCTS=[
+{division:'bakery',category:'Cakes',name:'Birthday Cakes',desc:'Cakes for birthdays, made in flavours you choose.',images:[U('1464349095431-e9a21285b5f3'),U('1558636508-e0db3814bd1d')]},
+{division:'bakery',category:'Cakes',name:'Photo Cakes',desc:'Cakes with a photograph of your choice printed on top.',images:[U('1535254973040-607b474cb50d')]},
+{division:'bakery',category:'Cakes',name:'Chocolate Cakes',desc:'Rich chocolate cakes for chocolate lovers.',images:[U('1578985545062-69928b1d9587'),U('1606313564200-e75d5e30476c')]},
+{division:'bakery',category:'Cakes',name:'Cherry Cakes',desc:'Soft cakes finished with cherries.',images:[U('1565958011703-44f9829ba187')]},
+{division:'bakery',category:'Cakes',name:'Customized Cakes',desc:'Share your theme and design idea and we will discuss what is possible.',images:[U('1558301211-0d8c8ddee6ec')]},
+{division:'bakery',category:'Cakes',name:'Celebration Cakes',desc:'Cakes for anniversaries, festivals and family gatherings.',images:[U('1519869325930-281384150729')]},
+{division:'bakery',category:'Pastries',name:'Chocolate Pastries',desc:'Single-serve chocolate pastries.',images:[U('1551024506-0bccd828d307')]},
+{division:'bakery',category:'Pastries',name:'Pineapple Pastries',desc:'Light cream pastries with a pineapple flavour.',images:[U('1488477181946-6428a0291777')]},
+{division:'bakery',category:'Pastries',name:'Cream Pastries',desc:'Soft, creamy everyday pastries.',images:[U('1587668178277-295251f900ce')]},
+{division:'bakery',category:'Pastries',name:'Other Pastries',desc:'Ask us about other pastry flavours.',images:[U('1555507036-ab1f4038808a')]},
+{division:'bakery',category:'Velvet & Specials',name:'Red Velvet Cakes',desc:'Classic red velvet with cream-cheese style frosting.',images:[U('1616541823729-00fe0aacd32c')]},
+{division:'bakery',category:'Velvet & Specials',name:'Special Cakes',desc:'Special-occasion cakes made to your requirement.',images:[U('1621303837174-89787a7d4729')]},
+{division:'bakery',category:'Velvet & Specials',name:'Signature Creations',desc:'Our house specials. Ask what is available.',images:[U('1486427944299-d1955d23e34d')]},
+{division:'bakery',category:'Snacks',name:'Patties',desc:'Savoury baked patties.',images:[U('1509440159596-0249088772ff')]},
+{division:'bakery',category:'Snacks',name:'Puffs',desc:'Flaky baked puffs.',images:[U('1530610476181-d83430b64dcd')]},
+{division:'bakery',category:'Snacks',name:'Bakery Snacks',desc:'Everyday bakery snacks for tea time.',images:[U('1558961363-fa8fdf82db35')]},
+{division:'bakery',category:'Snacks',name:'Other Snacks',desc:'Ask us about other snack options.',images:[U('1481391319762-47dff72954d9')]},
+{division:'bakery',category:'Gift Hampers',name:'Celebration Hampers',desc:'Bakery treats packed as a celebration gift.',images:[U('1549465220-1a8b9238cd48')]},
+{division:'bakery',category:'Gift Hampers',name:'Bakery Gift Hampers',desc:'A selection of bakery items in a gift pack.',images:[U('1513885535751-8b9238bd345a')]},
+{division:'bakery',category:'Gift Hampers',name:'Special Occasion Hampers',desc:'Hampers for festivals and special days. Tell us your budget and occasion.',images:[U('1607344645866-009c320b63e0')]},
+{division:'corp',category:'Soft Drinks',name:'Soft Drinks',desc:'Popular bottled soft drinks.',images:[U('1622483767028-3f66f32aef97')]},
+{division:'corp',category:'Cold Drinks',name:'Cold Drinks',desc:'Chilled cold drinks for every occasion.',images:[U('1581006852262-e4307cf6283a')]},
+{division:'corp',category:'Milk',name:'Milk',desc:'Milk for everyday use.',images:[U('1563636619-e9143da7973b'),U('1550583724-b2692b85b150')]},
+{division:'corp',category:'Milk Products',name:'Milk Products',desc:'Milk-based products such as curd and lassi.',images:[U('1488477181946-6428a0291777')]},
+{division:'corp',category:'Dairy Products',name:'Dairy Products',desc:'Dairy essentials such as butter and cheese.',images:[U('1486297678162-eb2a19b0a32d')]},
+{division:'corp',category:'Other Beverages',name:'Other Beverages',desc:'Juices and other beverages. Ask what is on offer.',images:[U('1600271886742-f049cd451bba')]}
+];
+var BCATS=['Cakes','Pastries','Velvet & Specials','Snacks','Gift Hampers'];
+var CCATS=['Soft Drinks','Cold Drinks','Milk','Milk Products','Dairy Products','Other Beverages'];
+var BRANDS=['Amul India','Parag','Coca-Cola','Thums Up','Frooti','Sprite','Maaza','Mirinda','Pepsi'];
+var SHOPS=[{src:'assets/images/shop1.png',name:'shop1.png',cap:'Tiwari Bakery shop — view 1'},{src:'assets/images/shop2.png',name:'shop2.png',cap:'Tiwari Bakery shop — view 2'}];
+var GCATS=['Cakes','Pastries','Velvet & Specials','Snacks','Gift Hampers','Beverages','Dairy Products','Shop Photographs'];
+var BEV=['Soft Drinks','Cold Drinks','Other Beverages'];
+var $=function(s,r){return (r||document).querySelector(s);};
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!==undefined)e.textContent=txt;return e;}
+function waLink(text){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(text);}
+/* images with fallback */
+function ph(name,label){var d=el('div','ph');d.appendChild(el('b','','Image unavailable'));if(label)d.appendChild(el('span','',label));if(name){d.appendChild(el('span','','Expected file:'));d.appendChild(el('code','',name));}return d;}
+function swap(img){var p=ph(img.getAttribute('data-ph'),img.alt);p.style.minHeight=img.height?'0':'';img.replaceWith(p);}
+document.addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG')return;var alt=i.getAttribute('data-alt-src');if(alt&&i.src.indexOf(alt)<0){i.src=alt;i.removeAttribute('data-alt-src');return;}swap(i);},true);
+function mkImg(src,alt,dims){var i=new Image();i.alt=alt;i.loading='lazy';i.decoding='async';i.width=800;i.height=600;i.setAttribute('data-ph','online photo');i.src=src;return i;}
+/* nav */
+var hdr=$('#hdr'),menu=$('#menu'),burger=$('#burger');
+function closeMenu(){menu.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Open menu');}
+burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');});
+menu.addEventListener('click',function(e){if(e.target.tagName==='A')closeMenu();});
+var topBtn=$('#top');
+window.addEventListener('scroll',function(){hdr.classList.toggle('scrolled',scrollY>30);topBtn.classList.toggle('show',scrollY>600);},{passive:true});
+topBtn.addEventListener('click',function(){scrollTo({top:0});});
+/* hero image: try local first, fall back to online, then placeholder (handled by error listener) */
+/* reveal */
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12});document.querySelectorAll('.rv').forEach(function(n){io.observe(n);});}else{document.querySelectorAll('.rv').forEach(function(n){n.classList.add('in');});}
+/* focus handling for dialogs */
+var lastFocus=null;
+function openOv(o){lastFocus=document.activeElement;o.classList.add('open');document.body.style.overflow='hidden';var c=$('[data-close]',o);if(c)c.focus();}
+function closeOv(o){o.classList.remove('open');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+document.querySelectorAll('.ov').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o||e.target.hasAttribute('data-close'))closeOv(o);});});
+/* products */
+function pills(box,cats,state,onPick){box.textContent='';['All Products'].concat(cats).forEach(function(c){var b=el('button','pill',c);b.type='button';b.setAttribute('aria-pressed',c===state.cat?'true':'false');b.addEventListener('click',function(){state.cat=c;pills(box,cats,state,onPick);onPick();});box.appendChild(b);});}
+function card(p){
+var a=el('article','pcard'),box=el('div','imgbox');box.appendChild(mkImg(p.images[0],p.name+' — illustrative image'));a.appendChild(box);
+var b=el('div','pbody');b.appendChild(el('span','badge'+(p.division==='corp'?' corp-b':''),p.category));b.appendChild(el('h3','',p.name));b.appendChild(el('p','',p.desc));b.appendChild(el('span','price','Enquire for Price'));
+var act=el('div','pact'),v=el('button','btn b-line sm','View Details');v.type='button';v.addEventListener('click',function(){openProduct(p);});
+var w=el('a','btn b-wa sm','Enquire');w.href=waLink('Hello Tiwari Bakes & Corp, I would like to enquire about: '+p.name+' ('+p.category+').');w.target='_blank';w.rel='noopener noreferrer';
+act.appendChild(v);act.appendChild(w);b.appendChild(act);a.appendChild(b);return a;}
+function render(div,grid,state){var g=$(grid);g.textContent='';var list=PRODUCTS.filter(function(p){return p.division===div&&(state.cat==='All Products'||p.category===state.cat);});if(!list.length){g.appendChild(el('p','empty','No products match this category yet. Please contact us on WhatsApp.'));return;}list.forEach(function(p){g.appendChild(card(p));});}
+var bs={cat:'All Products'},cs={cat:'All Products'};
+function drawB(){render('bakery','#bgrid',bs);}function drawC(){render('corp','#cgrid',cs);}
+pills($('#bpills'),BCATS,bs,drawB);pills($('#cpills'),CCATS,cs,drawC);drawB();drawC();
+document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(){var corp=a.getAttribute('href')==='#corp',s=corp?cs:bs;s.cat=a.getAttribute('data-go');if(corp){pills($('#cpills'),CCATS,cs,drawC);drawC();}else{pills($('#bpills'),BCATS,bs,drawB);drawB();}});});
+/* modal */
+function openProduct(p){
+var m=$('#pov');$('#mtitle').textContent=p.name;$('#mdesc').textContent=p.desc+' Photo is illustrative; price and availability are confirmed on enquiry.';$('#mcat').textContent=p.category;
+$('#menq').href=waLink('Hello Tiwari Bakes & Corp, I would like to enquire about: '+p.name+' ('+p.category+').');
+var big=$('#mimg'),th=$('#mthumbs');th.textContent='';
+function show(i){big.textContent='';big.appendChild(mkImg(p.images[i],p.name));[].forEach.call(th.children,function(b,k){b.setAttribute('aria-current',k===i?'true':'false');});}
+if(p.images.length>1){p.images.forEach(function(s,i){var b=el('button');b.type='button';b.setAttribute('aria-label','Show image '+(i+1));var t=mkImg(s,'');t.width=56;t.height=56;b.appendChild(t);b.addEventListener('click',function(){show(i);});th.appendChild(b);});}
+show(0);openOv(m);}
+/* brands */
+BRANDS.forEach(function(b){$('#bgridbrands').appendChild(el('div','bchip',b));});
 /* gallery */
-var gl=$('#glG'),gv=GL,gi=0;
-filters($('#glF'),GC,function(f){gv=f==='all'?GL:GL.filter(function(p){return p.c===f});drawG()});
-function drawG(){gl.innerHTML=gv.map(function(p,i){return'<button class="gi" data-g="'+i+'" aria-label="View '+esc(p.n)+'"><img src="'+p.i+'" alt="'+esc(p.n)+'" loading="lazy" data-ph="'+esc(p.n)+'"><span>'+esc(p.l)+'</span></button>'}).join('');$$('img',gl).forEach(guard)}
-drawG();
-gl.addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(b){gi=+b.dataset.g;showL();openOv(lb,b)}});
-function showL(){var p=gv[gi],i=$('#lI');i.src=p.i;i.alt=p.n;i.onerror=function(){i.onerror=null;i.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="100%" height="100%" fill="#F3E9DA"/><text x="50%" y="50%" fill="#684333" font-family="Georgia" font-size="28" text-anchor="middle">'+p.n+' – image coming soon</text></svg>')};$('#lC').textContent=p.n+' ('+(gi+1)+'/'+gv.length+')'}
-function step(d){gi=(gi+d+gv.length)%gv.length;showL()}
-$('#lp').addEventListener('click',function(){step(-1)});$('#ln').addEventListener('click',function(){step(1)});
-document.addEventListener('keydown',function(e){var o=!pm.hidden?pm:!lb.hidden?lb:null;if(!o)return;
-if(e.key==='Escape')closeOv(o);else if(e.key==='Tab')trap(e,o);else if(o===lb&&e.key==='ArrowLeft')step(-1);else if(o===lb&&e.key==='ArrowRight')step(1)});
-/* ---------- brands & static images ---------- */
-$('#brG').innerHTML=BR.map(function(b){var s=b.toLowerCase().replace(/[^a-z]+/g,'-');return'<li class="bd" data-logo="assets/images/brands/'+s+'.png" data-name="'+esc(b)+'">'+esc(b)+'</li>'}).join('');
-$$('.bd').forEach(function(li){var im=new Image();im.onload=function(){li.innerHTML='';im.alt=li.dataset.name+' logo';li.appendChild(im)};im.src=li.dataset.logo});
-$$('img[data-ph]').forEach(guard);
-var hi=$('[data-hero]');hi.addEventListener('error',function(){hi.style.display='none'});if(hi.complete&&!hi.naturalWidth)hi.style.display='none';
-var lg=$('.logo img');if(lg){lg.addEventListener('error',function(){lg.remove()},{once:true})}
-$('#yr').textContent=new Date().getFullYear();
-/* ---------- booking ---------- */
-var cats={'Tiwari Bakery':Object.keys(BK).map(function(k){return BK[k]}),'Tiwari Corp':Object.keys(CP).map(function(k){return CP[k]})};
-var fd=$('#fd'),fcat=$('#fc'),fdt=$('#fdt'),form=$('#bf'),st=$('#st');
-fdt.min=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-fd.addEventListener('change',function(){var l=cats[fd.value];fcat.disabled=!l;fcat.innerHTML='<option value="">'+(l?'Select category':'Select a division first')+'</option>'+(l||[]).map(function(c){return'<option>'+esc(c)+'</option>'}).join('')});
-function bad(el,m){el.classList.toggle('bad',!!m);el.setAttribute('aria-invalid',!!m);var s=el.parentNode.querySelector('.err');if(s)s.textContent=m||'';return!m}
-form.addEventListener('submit',function(e){e.preventDefault();
-var m=$('#fm').value.replace(/[\s-]/g,'').replace(/^(\+?91|0)/,'');
-var ok=[bad($('#fn'),$('#fn').value.trim().length<2?'Please enter your name.':''),bad($('#fm'),/^[6-9]\d{9}$/.test(m)?'':'Enter a valid 10-digit mobile number.'),bad(fd,fd.value?'':'Select a division.'),bad(fcat,fcat.value?'':'Select a category.'),bad(fdt,fdt.value?'':'Select a date.'),bad($('#fq'),$('#fq').value.trim()?'':'Enter the quantity.')].every(Boolean);
-if(!ok){st.className='no';st.textContent='Please correct the highlighted fields.';var f=$('.bad',form);if(f)f.focus();return}
-var b=$('#fsub');b.disabled=true;b.textContent='Opening WhatsApp…';
-var d=fdt.value.split('-').reverse().join('/');
-var t='*New Enquiry – Tiwari Bakes & Corp*\n\nName: '+$('#fn').value.trim()+'\nMobile: '+m+'\nDivision: '+fd.value+'\nCategory: '+fcat.value+'\nProduct: '+($('#fp').value.trim()||'Not specified')+'\nRequired Date: '+d+'\nQuantity: '+$('#fq').value.trim()+'\nInstructions: '+($('#fs').value.trim()||'None')+'\n\nThis is an enquiry, not a confirmed order.';
-var w=window.open(wa(t),'_blank','noopener');
-st.className='ok';st.textContent=w?'WhatsApp has opened with your enquiry. Please press send there. Final confirmation is subject to availability.':'Your enquiry is ready. If WhatsApp did not open, tap the green WhatsApp button and send the message.';
-if(!w)setTimeout(function(){location.href=wa(t)},1200);
-setTimeout(function(){b.disabled=false;b.textContent='Send Enquiry on WhatsApp'},1500)});
-$$('input,select,textarea',form).forEach(function(el){el.addEventListener('input',function(){if(el.classList.contains('bad'))bad(el,'')})});
+var GAL=[];
+PRODUCTS.forEach(function(p){var c=p.division==='corp'?(BEV.indexOf(p.category)>-1?'Beverages':(p.category==='Milk'?'Dairy Products':(p.category==='Milk Products'||p.category==='Dairy Products'?'Dairy Products':null))):p.category;if(c)p.images.forEach(function(s){GAL.push({cat:c,src:s,cap:p.name,ph:'online photo'});});});
+SHOPS.forEach(function(s){GAL.push({cat:'Shop Photographs',src:s.src,cap:s.cap,ph:s.name});});
+var gs={cat:'All Products'},gview=[],gi=0;
+function gimg(g,alt){var i=new Image();i.alt=alt;i.loading='lazy';i.decoding='async';i.width=800;i.height=600;i.setAttribute('data-ph',g.ph);i.src=g.src;return i;}
+function drawG(){var box=$('#ggrid');box.textContent='';gview=GAL.filter(function(g){return gs.cat==='All Products'||g.cat===gs.cat;});
+if(!gview.length){box.appendChild(el('p','empty','No images in this category yet.'));return;}
+gview.forEach(function(g,i){var b=el('button','gitem');b.type='button';b.setAttribute('aria-label','Open image: '+g.cap);var w=el('div','imgbox');w.appendChild(gimg(g,g.cap+(g.cat==='Shop Photographs'?'':' — illustrative image')));b.appendChild(w);b.appendChild(el('span','cap',g.cap));b.addEventListener('click',function(){gi=i;lb();openOv($('#lov'));});box.appendChild(b);});}
+pills($('#gpills'),GCATS,gs,drawG);drawG();
+function lb(){var s=$('#lstage'),g=gview[gi];s.textContent='';s.appendChild(gimg(g,g.cap));$('#lcap').textContent=g.cap+' ('+(gi+1)+'/'+gview.length+')';}
+function step(d){if(!gview.length)return;gi=(gi+d+gview.length)%gview.length;lb();}
+$('#lprev').addEventListener('click',function(){step(-1);});$('#lnext').addEventListener('click',function(){step(1);});
+document.addEventListener('keydown',function(e){var l=$('#lov').classList.contains('open'),p=$('#pov').classList.contains('open');
+if(e.key==='Escape'){if(l)closeOv($('#lov'));if(p)closeOv($('#pov'));closeMenu();}
+if(l&&e.key==='ArrowLeft')step(-1);if(l&&e.key==='ArrowRight')step(1);
+if(e.key==='Tab'&&(l||p)){var o=l?$('#lov'):$('#pov'),f=o.querySelectorAll('button,a[href]'),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+/* form */
+var cat=$('#category'),div=$('#division'),date=$('#date');
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+date.min=ymd(new Date());
+div.addEventListener('change',function(){cat.textContent='';var list=div.value==='Tiwari Bakery'?BCATS:(div.value==='Tiwari Corp'?CCATS:[]);var o=el('option','',list.length?'Select category':'Select division first');o.value='';cat.appendChild(o);list.forEach(function(c){var x=el('option','',c);x.value=c;cat.appendChild(x);});cat.disabled=!list.length;});
+function setErr(id,msg){$('#e-'+id).textContent=msg||'';$('#'+id).classList.toggle('invalid',!!msg);$('#'+id).setAttribute('aria-invalid',msg?'true':'false');return !msg;}
+function clean(s){return s.replace(/[\u0000-\u001f\u007f]+/g,' ').trim();}
+$('#form').addEventListener('submit',function(e){
+e.preventDefault();
+var n=clean($('#name').value),m=$('#mobile').value.replace(/[\s\-]/g,'').replace(/^(\+91|91|0)(?=\d{10}$)/,''),pn=clean($('#pname').value),q=parseInt($('#qty').value,10),notes=clean($('#notes').value);
+var ok=true;
+ok=setErr('name',n.length<2?'Please enter your name.':'')&&ok;
+ok=setErr('mobile',/^[6-9]\d{9}$/.test(m)?'':'Enter a valid 10-digit Indian mobile number.')&&ok;
+ok=setErr('division',div.value?'':'Please select a division.')&&ok;
+ok=setErr('category',cat.value?'':'Please select a category.')&&ok;
+ok=setErr('pname',pn.length<2?'Please enter the product name.':'')&&ok;
+ok=setErr('date',!date.value?'Please choose a date.':(date.value<ymd(new Date())?'Date cannot be in the past.':''))&&ok;
+ok=setErr('qty',(q>=1&&q<=999)?'':'Quantity must be between 1 and 999.')&&ok;
+var msg=$('#fmsg');
+if(!ok){msg.hidden=false;msg.style.background='#fde8e6';msg.style.color='#b3261e';msg.textContent='Please fix the highlighted fields.';var f=document.querySelector('.invalid');if(f)f.focus();return;}
+var ref='TBC-'+ymd(new Date()).replace(/-/g,'').slice(2)+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+var text=['*New Enquiry — Tiwari Bakes & Corp*','Reference: '+ref,'Name: '+n,'Mobile: '+m,'Division: '+div.value,'Category: '+cat.value,'Product: '+pn,'Required date: '+date.value,'Quantity: '+q,'Instructions: '+(notes||'None'),'','This is an enquiry. Please confirm availability and price.'].join('\n');
+msg.hidden=false;msg.style.background='';msg.style.color='';
+msg.textContent='Reference '+ref+'. WhatsApp is opening. Press Send there to submit your enquiry. If it did not open, tap the WhatsApp button in the Contact section.';
+var w=window.open(waLink(text),'_blank','noopener,noreferrer');if(!w)location.href=waLink(text);
+});
+document.querySelectorAll('#form input,#form select').forEach(function(i){i.addEventListener('input',function(){setErr(i.id,'');});});
 })();
 </script>
 </body>
